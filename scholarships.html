@@ -1,0 +1,1080 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scholarships & Financial Aid - UL Lafayette</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-text {
+            color: #C41E3A;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .back-btn {
+            background: #C41E3A;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        
+        /* Hamburger Menu & Navigation Drawer Styles */
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        .hamburger:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: #C41E3A;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .nav-drawer.active {
+            left: 0;
+        }
+        .nav-drawer-header {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 25px 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .nav-drawer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s;
+        }
+        .nav-drawer a:hover {
+            background: rgba(196, 30, 58, 0.08);
+            color: #C41E3A;
+            padding-left: 28px;
+        }
+        .nav-drawer a.active {
+            background: rgba(196, 30, 58, 0.12);
+            color: #C41E3A;
+            border-left: 4px solid #C41E3A;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .financial-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 40px;
+        }
+        
+        .overview-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .overview-card .amount {
+            font-size: 2.5rem;
+            font-weight: 700;
+            color: #C41E3A;
+            margin: 15px 0;
+        }
+        
+        .tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e5e7eb;
+        }
+        
+        .tab {
+            padding: 15px 30px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            color: #6b7280;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+        
+        .tab.active {
+            color: #C41E3A;
+            border-bottom-color: #C41E3A;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .card h2 {
+            color: #C41E3A;
+            margin-bottom: 20px;
+        }
+        
+        .scholarship-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .scholarship-item {
+            border: 2px solid #e5e7eb;
+            padding: 25px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: block;
+            background: white;
+        }
+        
+        a.scholarship-item {
+            text-decoration: none;
+            color: inherit;
+        }
+        
+        a.scholarship-item h3 {
+            color: #1f2937;
+        }
+        
+        .scholarship-item:hover {
+            border-color: #C41E3A;
+            box-shadow: 0 5px 15px rgba(196, 30, 58, 0.2);
+            transform: translateY(-2px);
+        }
+        
+        .scholarship-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 15px;
+        }
+        
+        .scholarship-amount {
+            background: #fce4e8;
+            color: #7f1d1d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+        }
+        
+        .scholarship-badge {
+            display: inline-block;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-top: 10px;
+        }
+        
+        .badge-deadline { background: #fef3c7; color: #92400e; }
+        .badge-merit { background: #dbeafe; color: #1e3a8a; }
+        .badge-need { background: #fce7f3; color: #831843; }
+        
+        .calculator {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 8px;
+        }
+        
+        .calc-input {
+            margin-bottom: 20px;
+        }
+        
+        .calc-input label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+        
+        .calc-input input,
+        .calc-input select {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 5px;
+            font-size: 1rem;
+        }
+        
+        .calc-result {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            margin-top: 20px;
+            display: none;
+        }
+        
+        .calc-result.active {
+            display: block;
+        }
+        
+        .calc-result h3 {
+            font-size: 2.5rem;
+            margin-bottom: 10px;
+        }
+        
+        .btn-primary {
+            background: #C41E3A;
+            color: white;
+            padding: 15px 40px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            width: 100%;
+        }
+        
+        .btn-primary:hover {
+            background: #9B1830;
+        }
+        
+        .timeline {
+            position: relative;
+            padding-left: 40px;
+        }
+        
+        .timeline-item {
+            position: relative;
+            padding-bottom: 30px;
+        }
+        
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -28px;
+            top: 0;
+            width: 16px;
+            height: 16px;
+            border-radius: 50%;
+            background: #C41E3A;
+            border: 3px solid white;
+            box-shadow: 0 0 0 3px #C41E3A;
+        }
+        
+        .timeline-item::after {
+            content: '';
+            position: absolute;
+            left: -21px;
+            top: 16px;
+            width: 2px;
+            height: 100%;
+            background: #e0e0e0;
+        }
+        
+        .timeline-item:last-child::after {
+            display: none;
+        }
+        
+        @media (max-width: 768px) {
+            .financial-overview {
+                grid-template-columns: 1fr;
+            }
+            
+            .tabs {
+                flex-direction: column;
+            }
+            
+            .tab {
+                border-bottom: 1px solid #e5e7eb;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="UL_Lafayette_Academic_Horizontal_1.jpg" alt="UL Lafayette Logo">
+        <span style="color: #C41E3A; font-weight: 700;">Student Success Hub</span>
+    </header>
+
+    <!-- Hamburger Button -->
+    <button class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay -->
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Slide-out Navigation Drawer -->
+    <nav class="nav-drawer">
+        <div class="nav-drawer-header">
+            <span>Student Success Hub</span>
+        </div>
+        <a href="index.html">🏠 Hub</a>
+        <a href="direct-admission.html">🎓 Direct Admission</a>
+        <a href="guided-enrollment.html">✓ Guided Enrollment</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="scholarships.html" class="active">💰 Scholarships</a>
+        <a href="support-services.html">🤝 Support Services</a>
+        <a href="workforce-pathways.html">💼 Workforce Pathways</a>
+    </nav>
+
+    <script>
+        function toggleNav() {
+            document.querySelector('.hamburger').classList.toggle('active');
+            document.querySelector('.nav-drawer').classList.toggle('active');
+            document.querySelector('.nav-overlay').classList.toggle('active');
+            document.body.style.overflow = document.querySelector('.nav-drawer').classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+
+    <section class="hero">
+        <h1>Scholarships & Financial Aid</h1>
+        <p>Discover funding opportunities to make your education affordable. Over $45M in scholarships awarded annually.</p>
+    </section>
+
+    <div class="container">
+        <div class="financial-overview">
+            <div class="overview-card">
+                <div>💵</div>
+                <div class="amount">$45M</div>
+                <p>Total Scholarships Available</p>
+            </div>
+            <div class="overview-card">
+                <div>🎓</div>
+                <div class="amount">500+</div>
+                <p>Scholarship Opportunities</p>
+            </div>
+            <div class="overview-card">
+                <div>📊</div>
+                <div class="amount">87%</div>
+                <p>Students Receive Aid</p>
+            </div>
+            <div class="overview-card">
+                <div>⏰</div>
+                <div class="amount">$12K</div>
+                <p>Average Award Amount</p>
+            </div>
+        </div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('search')">🔍 Search Scholarships</button>
+            <button class="tab" onclick="showTab('calculator')">🧮 Aid Calculator</button>
+            <button class="tab" onclick="showTab('fafsa')">📝 FAFSA Help</button>
+            <button class="tab" onclick="showTab('deadlines')">📅 Key Dates</button>
+        </div>
+
+        <div id="search" class="tab-content active">
+            <!-- UL Lafayette Academic Scholarships -->
+            <div class="card">
+                <h2>🎓 UL Lafayette Academic Scholarships</h2>
+                <p style="color: #666; margin-bottom: 20px;">Automatically considered when you apply for admission. No separate application needed!</p>
+                <div class="scholarship-grid" id="ul-scholarships">
+                </div>
+            </div>
+
+            <!-- Louisiana State Aid Programs -->
+            <div class="card">
+                <h2>🏛️ Louisiana State Aid Programs</h2>
+                <p style="color: #666; margin-bottom: 20px;">State-funded programs for Louisiana residents. Apply through FAFSA.</p>
+                <div class="scholarship-grid" id="state-scholarships">
+                </div>
+            </div>
+
+            <!-- External Scholarship Opportunities -->
+            <div class="card">
+                <h2>🌐 External Scholarship Opportunities</h2>
+                <p style="color: #666; margin-bottom: 20px;">Featured scholarships refresh on each visit. Click to apply on external platforms.</p>
+                
+                <div style="margin-bottom: 25px; padding: 20px; background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%); border-radius: 10px; text-align: center;">
+                    <p style="color: white; margin-bottom: 15px; font-size: 1.1rem;">Search thousands more scholarships on these trusted platforms:</p>
+                    <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 10px;">
+                        <a href="https://bold.org/scholarships/" target="_blank" style="display: inline-block; background: white; color: #C41E3A; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700;">Bold.org</a>
+                        <a href="https://www.fastweb.com/" target="_blank" style="display: inline-block; background: white; color: #C41E3A; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700;">Fastweb</a>
+                        <a href="https://www.scholarships.com/" target="_blank" style="display: inline-block; background: white; color: #C41E3A; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700;">Scholarships.com</a>
+                        <a href="https://bigfuture.collegeboard.org/scholarships" target="_blank" style="display: inline-block; background: white; color: #C41E3A; padding: 10px 20px; border-radius: 8px; text-decoration: none; font-weight: 700;">College Board</a>
+                    </div>
+                </div>
+                
+                <div class="scholarship-grid" id="external-scholarships">
+                </div>
+            </div>
+        </div>
+
+        <div id="calculator" class="tab-content">
+            <div class="card">
+                <h2>Net Cost Calculator</h2>
+                <p style="margin-bottom: 30px; color: #666;">Estimate your actual cost after scholarships and financial aid</p>
+                
+                <div class="calculator">
+                    <div class="calc-input">
+                        <label>Residency Status</label>
+                        <select id="residency">
+                            <option value="in-state">Louisiana Resident (In-State)</option>
+                            <option value="out-state">Out-of-State</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>High School GPA</label>
+                        <input type="number" id="gpa" step="0.01" min="0" max="4.5" placeholder="e.g., 3.65">
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>ACT/SAT Score (Optional)</label>
+                        <input type="text" id="testScore" placeholder="e.g., ACT 28 or SAT 1300">
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>Household Income (Annual)</label>
+                        <select id="income">
+                            <option value="0-30000">Under $30,000</option>
+                            <option value="30000-50000">$30,000 - $50,000</option>
+                            <option value="50000-75000">$50,000 - $75,000</option>
+                            <option value="75000-100000">$75,000 - $100,000</option>
+                            <option value="100000+">Over $100,000</option>
+                        </select>
+                    </div>
+                    
+                    <div class="calc-input">
+                        <label>Housing Preference</label>
+                        <select id="housing">
+                            <option value="on-campus">On-Campus Housing</option>
+                            <option value="off-campus">Off-Campus/Commuter</option>
+                        </select>
+                    </div>
+                    
+                    <button class="btn-primary" onclick="calculateAid()">Calculate Estimated Cost →</button>
+                    
+                    <div class="calc-result" id="calcResult">
+                        <h3 id="resultAmount">$0</h3>
+                        <p>Estimated Annual Cost After Aid</p>
+                        <div style="margin-top: 20px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.3);">
+                            <p style="font-size: 0.9rem; margin-bottom: 10px;">Cost Breakdown:</p>
+                            <p id="breakdown"></p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="fafsa" class="tab-content">
+            <div class="card">
+                <h2>FAFSA Assistance</h2>
+                <p style="margin-bottom: 30px; color: #666;">Complete your Free Application for Federal Student Aid (FAFSA)</p>
+                
+                <div style="background: #fef3c7; border-left: 4px solid #f59e0b; padding: 20px; border-radius: 5px; margin-bottom: 30px;">
+                    <strong>⚠️ Priority Deadline: March 1, 2026</strong>
+                    <p style="margin-top: 10px; color: #92400e;">Submit your FAFSA by March 1 to maximize your financial aid eligibility.</p>
+                </div>
+
+                <h3 style="margin-bottom: 20px;">What You'll Need:</h3>
+                <div style="display: grid; gap: 15px; margin-bottom: 30px;">
+                    <div style="display: flex; gap: 15px; padding: 15px; background: #f9fafb; border-radius: 5px;">
+                        <span style="font-size: 1.5rem;">📄</span>
+                        <div>
+                            <strong>Social Security Number</strong>
+                            <p style="color: #666; font-size: 0.9rem;">For you and your parents (if dependent)</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; padding: 15px; background: #f9fafb; border-radius: 5px;">
+                        <span style="font-size: 1.5rem;">💰</span>
+                        <div>
+                            <strong>Tax Returns</strong>
+                            <p style="color: #666; font-size: 0.9rem;">Federal tax information from two years prior</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; padding: 15px; background: #f9fafb; border-radius: 5px;">
+                        <span style="font-size: 1.5rem;">🏦</span>
+                        <div>
+                            <strong>Financial Records</strong>
+                            <p style="color: #666; font-size: 0.9rem;">Bank statements, investment records</p>
+                        </div>
+                    </div>
+                    <div style="display: flex; gap: 15px; padding: 15px; background: #f9fafb; border-radius: 5px;">
+                        <span style="font-size: 1.5rem;">🎓</span>
+                        <div>
+                            <strong>UL Lafayette School Code</strong>
+                            <p style="color: #666; font-size: 0.9rem;">Federal School Code: <strong>002031</strong></p>
+                        </div>
+                    </div>
+                </div>
+
+                <button class="btn-primary" onclick="window.open('https://studentaid.gov/h/apply-for-aid/fafsa', '_blank')">Start FAFSA Application →</button>
+                
+                <div style="margin-top: 30px; padding: 20px; background: #f0f9ff; border-radius: 8px;">
+                    <h4 style="margin-bottom: 15px;">Need Help?</h4>
+                    <p style="margin-bottom: 15px;">Our Financial Aid office is here to assist you:</p>
+                    <div style="display: grid; gap: 10px;">
+                        <div>📞 Phone: (337) 482-6506</div>
+                        <div>📧 Email: <a href="/cdn-cgi/l/email-protection#6f0906010e060b2f03001a061c060e010e410a0b1a"><span class="__cf_email__" data-cfemail="91f7f8fff0f8f5d1fdfee4f8e2f8f0fff0bff4f5e4">[email&#160;protected]</span></a></div>
+                        <div>🏢 Office: 601 West St. Mary Blvd, 5th Floor</div>
+                        <div>🕐 Hours: Mon-Thurs 7:30AM-5PM, Fri 7:30AM-12:30PM</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="deadlines" class="tab-content">
+            <div class="card">
+                <h2>Important Financial Aid Deadlines</h2>
+                <div class="timeline">
+                    <div class="timeline-item">
+                        <h4>October 1, 2025</h4>
+                        <strong>FAFSA Opens for 2026-27</strong>
+                        <p style="color: #666; margin-top: 5px;">Begin your FAFSA application for Fall 2026</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>December 1, 2025</h4>
+                        <strong>Early Scholarship Deadline</strong>
+                        <p style="color: #666; margin-top: 5px;">Priority consideration for merit scholarships</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>March 1, 2026</h4>
+                        <strong>FAFSA Priority Deadline</strong>
+                        <p style="color: #666; margin-top: 5px;">Submit FAFSA for maximum aid eligibility</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>April 1, 2026</h4>
+                        <strong>State Grant Deadline</strong>
+                        <p style="color: #666; margin-top: 5px;">Louisiana TOPS and GO Grant applications</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>May 15, 2026</h4>
+                        <strong>Housing Scholarship Deadline</strong>
+                        <p style="color: #666; margin-top: 5px;">Apply for on-campus housing assistance</p>
+                    </div>
+                    <div class="timeline-item">
+                        <h4>June 30, 2026</h4>
+                        <strong>Final FAFSA Deadline</strong>
+                        <p style="color: #666; margin-top: 5px;">Last day to submit for 2026-27 academic year</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script data-cfasync="false" src="/cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script><script>
+        function showTab(tabName) {
+            document.querySelectorAll('.tab').forEach(tab => tab.classList.remove('active'));
+            document.querySelectorAll('.tab-content').forEach(content => content.classList.remove('active'));
+            
+            event.target.classList.add('active');
+            document.getElementById(tabName).classList.add('active');
+        }
+
+        // UL Lafayette Academic Scholarships (Real Data)
+        const ulScholarships = [
+            {
+                name: "Live Oak Scholarship",
+                subtitle: "Top-tier academic award",
+                amount: "$3,000/yr + Housing",
+                description: "Includes $1,500/semester tuition assistance, $5,684/semester for housing and meal plan (shared suite), plus optional campus work-study job.",
+                requirements: "3.0+ GPA and ACT 32+ (SAT 1420+)",
+                deadline: "Apply by May 31",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship/prospective-students/freshman-scholarships"
+            },
+            {
+                name: "Magnolia Scholarship",
+                subtitle: "Academic excellence reward",
+                amount: "$2,800/yr + Housing",
+                description: "Includes $1,400/semester tuition assistance and $2,653/semester partial housing coverage in a shared suite-style unit.",
+                requirements: "3.0+ GPA and ACT 28-31 (SAT 1300-1410)",
+                deadline: "Apply by May 31",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship/prospective-students/freshman-scholarships"
+            },
+            {
+                name: "Cypress Scholarship",
+                subtitle: "Academic achievement award",
+                amount: "$2,600/yr",
+                description: "Provides $1,300/semester in tuition assistance for qualifying first-time freshmen with strong academic records.",
+                requirements: "3.0+ GPA and ACT 23-27 (SAT 1130-1290)",
+                deadline: "Apply by May 31",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship/prospective-students/freshman-scholarships"
+            },
+            {
+                name: "Out-of-State Fee Waiver",
+                subtitle: "For non-Louisiana residents",
+                amount: "$13,728/yr",
+                description: "Waives $6,864/semester in out-of-state fees for qualifying non-resident students, making UL Lafayette more affordable.",
+                requirements: "2.5+ GPA and ACT 20+ (SAT 1030+)",
+                deadline: "Apply by May 31",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship/prospective-students/freshman-scholarships"
+            },
+            {
+                name: "Dr. Ray P. Authement Valedictorian Scholarship",
+                subtitle: "For high school valedictorians",
+                amount: "$1,000",
+                description: "One-time award recognizing students who graduate as valedictorian of their high school class.",
+                requirements: "High School Valedictorian",
+                deadline: "Verify with Office of Scholarships",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship"
+            },
+            {
+                name: "Jefferson Caffery Scholarship",
+                subtitle: "National Merit recognition",
+                amount: "$1,000/yr",
+                description: "Annual award of $500/semester for students recognized as National Merit Finalists or Semi-finalists.",
+                requirements: "National Merit Finalist or Semi-finalist",
+                deadline: "Upon admission",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship"
+            },
+            {
+                name: "SGA International Student Scholarship",
+                subtitle: "For international students",
+                amount: "$1,000",
+                description: "Awarded by Student Government Association to full-time international students demonstrating academic achievement and campus involvement.",
+                requirements: "Full-time international student, not US citizen",
+                deadline: "Check SGA website",
+                type: "merit",
+                url: "https://louisiana.edu/sga/resources/get-funded/scholarships"
+            },
+            {
+                name: "Transfer Student Scholarship",
+                subtitle: "For transfer students",
+                amount: "Varies",
+                description: "Academic scholarships for students transferring from community colleges or other universities based on college GPA and hours earned.",
+                requirements: "Transfer student with qualifying GPA",
+                deadline: "Upon admission",
+                type: "merit",
+                url: "https://louisiana.edu/scholarship/prospective-students/transfer-scholarships"
+            }
+        ];
+
+        // Louisiana State Aid Programs (Real Data)
+        const stateScholarships = [
+            {
+                name: "TOPS Excellence Award",
+                subtitle: "New! Highest TOPS tier",
+                amount: "Full Tuition (up to $12,000)",
+                description: "Louisiana's newest and highest TOPS award level for exceptional students. Covers tuition and fees or $12,000, whichever is less.",
+                requirements: "3.5+ Core GPA and ACT 31+ (SAT 1430+), Louisiana resident",
+                deadline: "Complete FAFSA by July 1",
+                type: "merit",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/tops/"
+            },
+            {
+                name: "TOPS Honors Award",
+                subtitle: "High achievement recognition",
+                amount: "Full Tuition + $800/yr",
+                description: "Covers full tuition plus an annual $800 stipend for books and supplies for high-achieving Louisiana students.",
+                requirements: "3.0+ Core GPA and ACT 27+ (SAT 1260+), Louisiana resident",
+                deadline: "Complete FAFSA by July 1",
+                type: "merit",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/tops/"
+            },
+            {
+                name: "TOPS Performance Award",
+                subtitle: "Strong academic performance",
+                amount: "Full Tuition + $400/yr",
+                description: "Covers full tuition plus an annual $400 stipend for Louisiana students with strong academic records.",
+                requirements: "3.0+ Core GPA and ACT 23+ (SAT 1060+), Louisiana resident",
+                deadline: "Complete FAFSA by July 1",
+                type: "merit",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/tops/"
+            },
+            {
+                name: "TOPS Opportunity Award",
+                subtitle: "Core TOPS program",
+                amount: "Full Tuition",
+                description: "Louisiana's foundational merit scholarship covering tuition for students meeting core curriculum and academic requirements.",
+                requirements: "2.5+ Core GPA and ACT 20+ (SAT 1030+), Louisiana resident",
+                deadline: "Complete FAFSA by July 1",
+                type: "merit",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/tops/"
+            },
+            {
+                name: "TOPS Tech Award",
+                subtitle: "For technical/vocational paths",
+                amount: "Tuition at technical colleges",
+                description: "Covers tuition for students pursuing professional certifications or associate degrees at Louisiana technical colleges.",
+                requirements: "2.5+ GPA and ACT 17+, complete TOPS Tech curriculum",
+                deadline: "Complete FAFSA by July 1",
+                type: "merit",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/tops/"
+            },
+            {
+                name: "Louisiana GO Grant",
+                subtitle: "Need-based state grant",
+                amount: "Up to $3,000/yr",
+                description: "Need-based grant for Louisiana students with remaining financial need after other aid. Awards range from $300 to $3,000.",
+                requirements: "Louisiana resident, demonstrate financial need via FAFSA",
+                deadline: "Complete FAFSA early (funds limited)",
+                type: "need",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/go-grant/"
+            },
+            {
+                name: "Geaux Teach Scholarship",
+                subtitle: "For future educators",
+                amount: "Up to $4,000/yr",
+                description: "State-funded scholarship for students enrolled in approved teacher preparation or alternative certification programs.",
+                requirements: "2.5+ GPA, enrolled in education program, Louisiana resident",
+                deadline: "Apply through LOSFA portal",
+                type: "merit",
+                url: "https://mylosfa.la.gov/students-parents/scholarships-grants/geaux-teach/"
+            }
+        ];
+
+        // External Scholarship Opportunities (Rotating)
+        const externalScholarships = [
+            {
+                name: "Coca-Cola Scholars Program",
+                subtitle: "National leadership scholarship",
+                amount: "$20,000",
+                description: "For high school seniors with leadership, academic excellence, and community service. Highly competitive national award.",
+                requirements: "High school senior, 3.0+ GPA, US citizen",
+                deadline: "October 31",
+                type: "merit",
+                url: "https://www.coca-colascholarsfoundation.org/apply/"
+            },
+            {
+                name: "Gates Scholarship",
+                subtitle: "Full ride for Pell-eligible students",
+                amount: "Full Cost of Attendance",
+                description: "Covers full cost of attendance not covered by other aid for outstanding minority students from low-income households.",
+                requirements: "Pell-eligible, minority student, 3.3+ GPA",
+                deadline: "September 15",
+                type: "need",
+                url: "https://www.thegatesscholarship.org/"
+            },
+            {
+                name: "Dell Scholars Program",
+                subtitle: "For students overcoming obstacles",
+                amount: "$20,000",
+                description: "For students who have overcome significant obstacles to pursue their education. Includes laptop and support services.",
+                requirements: "Pell-eligible, 2.4+ GPA, demonstrated need",
+                deadline: "December 1",
+                type: "need",
+                url: "https://www.dellscholars.org/"
+            },
+            {
+                name: "Jack Kent Cooke Foundation",
+                subtitle: "High-achieving students with need",
+                amount: "Up to $55,000/yr",
+                description: "One of the largest scholarships in the US for high-achieving students with financial need.",
+                requirements: "3.5+ GPA, family income under $95,000",
+                deadline: "November 18",
+                type: "need",
+                url: "https://www.jkcf.org/our-scholarships/"
+            },
+            {
+                name: "Horatio Alger Scholarship",
+                subtitle: "Overcoming adversity",
+                amount: "$25,000",
+                description: "For students who have faced and overcome great obstacles in their lives while maintaining strong academics.",
+                requirements: "2.0+ GPA, demonstrated financial need, critical need",
+                deadline: "October 25",
+                type: "need",
+                url: "https://scholars.horatioalger.org/"
+            },
+            {
+                name: "Cameron Impact Scholarship",
+                subtitle: "Community leaders",
+                amount: "Up to $50,000",
+                description: "For students demonstrating exceptional leadership in extracurricular activities and community involvement.",
+                requirements: "Strong academic record, demonstrated leadership",
+                deadline: "September 13",
+                type: "merit",
+                url: "https://www.bryancameronef.org/scholarship"
+            },
+            {
+                name: "Regeneron Science Talent Search",
+                subtitle: "STEM research excellence",
+                amount: "Up to $250,000",
+                description: "The nation's oldest and most prestigious science and math competition for high school seniors.",
+                requirements: "High school senior, original STEM research project",
+                deadline: "November",
+                type: "merit",
+                url: "https://www.societyforscience.org/regeneron-sts/"
+            },
+            {
+                name: "Elks National Foundation",
+                subtitle: "Most Valuable Student",
+                amount: "Up to $50,000",
+                description: "For high school seniors based on scholarship, leadership, and financial need. Over 500 awards given annually.",
+                requirements: "High school senior, US citizen",
+                deadline: "November 5",
+                type: "merit",
+                url: "https://www.elks.org/scholars/scholarships/mvs.cfm"
+            },
+            {
+                name: "AXA Achievement Scholarship",
+                subtitle: "Community achievement",
+                amount: "$25,000",
+                description: "For students who have demonstrated outstanding achievement in school, community, or work activities.",
+                requirements: "High school senior, US citizen or legal resident",
+                deadline: "December 15",
+                type: "merit",
+                url: "https://www.axa.com/en/about-us/axa-scholarship"
+            },
+            {
+                name: "Burger King Scholars Program",
+                subtitle: "Work and academics",
+                amount: "Up to $50,000",
+                description: "For students who balance work, academics, and community involvement. Multiple award levels available.",
+                requirements: "High school senior, 2.5+ GPA",
+                deadline: "December 15",
+                type: "merit",
+                url: "https://www.bkmclamorefoundation.org/"
+            },
+            {
+                name: "Jackie Robinson Foundation",
+                subtitle: "Minority student leaders",
+                amount: "Up to $30,000",
+                description: "For minority high school seniors with leadership potential, financial need, and academic achievement.",
+                requirements: "Minority student, financial need, SAT 1000+ or ACT 21+",
+                deadline: "February 1",
+                type: "need",
+                url: "https://www.jackierobinson.org/apply/"
+            },
+            {
+                name: "Hispanic Scholarship Fund",
+                subtitle: "Hispanic/Latino students",
+                amount: "$500 - $5,000",
+                description: "For students of Hispanic heritage pursuing higher education. One of the largest Hispanic scholarship programs.",
+                requirements: "Hispanic heritage, 3.0+ GPA, US citizen or eligible non-citizen",
+                deadline: "February 15",
+                type: "merit",
+                url: "https://www.hsf.net/scholarship"
+            },
+            {
+                name: "Ron Brown Scholar Program",
+                subtitle: "African American leaders",
+                amount: "$40,000",
+                description: "For academically talented and socially engaged African American high school seniors.",
+                requirements: "African American, high academic achievement, community service",
+                deadline: "November 1",
+                type: "merit",
+                url: "https://www.ronbrown.org/"
+            },
+            {
+                name: "UNCF Scholarships",
+                subtitle: "Various minority scholarships",
+                amount: "Varies",
+                description: "United Negro College Fund offers numerous scholarships for African American students and other minorities.",
+                requirements: "Varies by specific scholarship",
+                deadline: "Various",
+                type: "need",
+                url: "https://scholarships.uncf.org/"
+            },
+            {
+                name: "Amazon Future Engineer Scholarship",
+                subtitle: "Computer science students",
+                amount: "$40,000 + Internship",
+                description: "For students planning to study computer science. Includes paid internship opportunity at Amazon.",
+                requirements: "Planning to major in CS, financial need",
+                deadline: "January",
+                type: "need",
+                url: "https://www.amazonfutureengineer.com/scholarships"
+            },
+            {
+                name: "Google Lime Scholarship",
+                subtitle: "Students with disabilities",
+                amount: "$10,000",
+                description: "For students with disabilities pursuing degrees in computer science or related technical fields.",
+                requirements: "Student with disability, CS/tech major",
+                deadline: "December",
+                type: "merit",
+                url: "https://buildyourfuture.withgoogle.com/scholarships"
+            }
+        ];
+
+        // Helper function to shuffle array
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Render scholarship card
+        function renderScholarship(scholarship) {
+            const typeClass = scholarship.type === 'merit' ? 'badge-merit' : 'badge-need';
+            const typeLabel = scholarship.type === 'merit' ? 'Merit-Based' : 'Need-Based';
+            
+            return `
+                <a href="${scholarship.url}" target="_blank" class="scholarship-item" style="text-decoration: none; color: inherit;">
+                    <div class="scholarship-header">
+                        <div>
+                            <h3>${scholarship.name}</h3>
+                            <p style="color: #666; margin-top: 5px;">${scholarship.subtitle}</p>
+                        </div>
+                        <div class="scholarship-amount">${scholarship.amount}</div>
+                    </div>
+                    <p>${scholarship.description}</p>
+                    <p style="margin-top: 10px; font-size: 0.9rem;"><strong>Requirements:</strong> ${scholarship.requirements}</p>
+                    <div>
+                        <span class="scholarship-badge badge-deadline">📅 ${scholarship.deadline}</span>
+                        <span class="scholarship-badge ${typeClass}">${typeLabel}</span>
+                    </div>
+                </a>
+            `;
+        }
+
+        // Load scholarships on page load
+        function loadScholarships() {
+            // UL Lafayette scholarships (show all)
+            document.getElementById('ul-scholarships').innerHTML = 
+                ulScholarships.map(renderScholarship).join('');
+            
+            // State scholarships (show all)
+            document.getElementById('state-scholarships').innerHTML = 
+                stateScholarships.map(renderScholarship).join('');
+            
+            // External scholarships (shuffle and show 6)
+            const shuffledExternal = shuffleArray(externalScholarships);
+            document.getElementById('external-scholarships').innerHTML = 
+                shuffledExternal.slice(0, 6).map(renderScholarship).join('');
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', loadScholarships);
+
+        function calculateAid() {
+            const gpa = parseFloat(document.getElementById('gpa').value);
+            const residency = document.getElementById('residency').value;
+            const income = document.getElementById('income').value;
+            const housing = document.getElementById('housing').value;
+
+            if (!gpa) {
+                alert('Please enter your GPA');
+                return;
+            }
+
+            // Base tuition costs
+            let tuition = residency === 'in-state' ? 10500 : 24000;
+            let housingCost = housing === 'on-campus' ? 9000 : 3000;
+            let totalCost = tuition + housingCost + 2500; // Add books/fees
+
+            // Merit aid based on GPA
+            let meritAid = 0;
+            if (gpa >= 3.8) meritAid = 8000;
+            else if (gpa >= 3.5) meritAid = 5000;
+            else if (gpa >= 3.0) meritAid = 2500;
+
+            // Need-based aid estimate
+            let needAid = 0;
+            if (income === '0-30000') needAid = 6000;
+            else if (income === '30000-50000') needAid = 4000;
+            else if (income === '50000-75000') needAid = 2000;
+
+            const totalAid = meritAid + needAid;
+            const netCost = Math.max(0, totalCost - totalAid);
+
+            document.getElementById('resultAmount').textContent = '$' + netCost.toLocaleString();
+            document.getElementById('breakdown').innerHTML = `
+                Total Cost: $${totalCost.toLocaleString()}<br>
+                Estimated Merit Aid: $${meritAid.toLocaleString()}<br>
+                Estimated Need-Based 

@@ -1,0 +1,712 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Apply to UL Lafayette - Your Future Starts Here</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo img {
+            height: 50px;
+            width: auto;
+        }
+        
+        /* Hamburger Menu & Navigation Drawer Styles */
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        .hamburger:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: #C41E3A;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .nav-drawer.active {
+            left: 0;
+        }
+        .nav-drawer-header {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 25px 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .nav-drawer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s;
+        }
+        .nav-drawer a:hover {
+            background: rgba(196, 30, 58, 0.08);
+            color: #C41E3A;
+            padding-left: 28px;
+        }
+        .nav-drawer a.active {
+            background: rgba(196, 30, 58, 0.12);
+            color: #C41E3A;
+            border-left: 4px solid #C41E3A;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="50" cy="50" r="40" fill="none" stroke="rgba(255,255,255,0.05)" stroke-width="8"/></svg>') repeat;
+            background-size: 100px;
+            opacity: 0.5;
+        }
+        
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.2);
+        }
+        
+        .hero p {
+            font-size: 1.3rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+        }
+        
+        .apply-btn-hero {
+            display: inline-block;
+            background: white;
+            color: #C41E3A;
+            padding: 20px 60px;
+            font-size: 1.4rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .apply-btn-hero:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+            background: #f8f8f8;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+        
+        .stats-bar {
+            background: white;
+            padding: 40px 20px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            margin-top: -30px;
+            position: relative;
+            z-index: 2;
+            border-radius: 15px;
+            max-width: 1100px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+        
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 30px;
+            text-align: center;
+        }
+        
+        .stat-item h3 {
+            font-size: 2.5rem;
+            color: #C41E3A;
+            margin-bottom: 5px;
+        }
+        
+        .stat-item p {
+            color: #666;
+            font-size: 0.95rem;
+        }
+        
+        .section {
+            padding: 60px 20px;
+        }
+        
+        .section-title {
+            text-align: center;
+            margin-bottom: 50px;
+        }
+        
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .section-title p {
+            color: #666;
+            font-size: 1.1rem;
+            max-width: 600px;
+            margin: 0 auto;
+        }
+        
+        .benefits-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .benefit-card {
+            background: white;
+            padding: 35px;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.08);
+            transition: all 0.3s;
+            border-top: 4px solid #C41E3A;
+        }
+        
+        .benefit-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 15px 40px rgba(196, 30, 58, 0.15);
+        }
+        
+        .benefit-icon {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+        
+        .benefit-card h3 {
+            color: #333;
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+        
+        .benefit-card p {
+            color: #666;
+            line-height: 1.6;
+        }
+        
+        .requirements-section {
+            background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        }
+        
+        .requirements-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 30px;
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+        
+        .requirement-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .requirement-card h3 {
+            color: #C41E3A;
+            margin-bottom: 20px;
+            font-size: 1.2rem;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .checklist {
+            list-style: none;
+        }
+        
+        .checklist li {
+            padding: 12px 0;
+            border-bottom: 1px solid #eee;
+            display: flex;
+            align-items: flex-start;
+            gap: 12px;
+            color: #444;
+        }
+        
+        .checklist li:last-child {
+            border-bottom: none;
+        }
+        
+        .checklist li::before {
+            content: '✓';
+            color: #C41E3A;
+            font-weight: 700;
+            font-size: 1.1rem;
+        }
+        
+        .deadlines-section {
+            background: white;
+        }
+        
+        .deadlines-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 25px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .deadline-card {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            transition: transform 0.3s;
+        }
+        
+        .deadline-card:hover {
+            transform: scale(1.03);
+        }
+        
+        .deadline-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            opacity: 0.9;
+        }
+        
+        .deadline-card .date {
+            font-size: 1.8rem;
+            font-weight: 700;
+            margin-bottom: 5px;
+        }
+        
+        .deadline-card .note {
+            font-size: 0.9rem;
+            opacity: 0.8;
+        }
+        
+        .cta-section {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            padding: 80px 20px;
+            text-align: center;
+            color: white;
+        }
+        
+        .cta-section h2 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .cta-section p {
+            font-size: 1.2rem;
+            margin-bottom: 40px;
+            opacity: 0.95;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+            margin-bottom: 40px;
+        }
+        
+        .apply-btn-cta {
+            display: inline-block;
+            background: white;
+            color: #C41E3A;
+            padding: 20px 70px;
+            font-size: 1.5rem;
+            font-weight: 700;
+            text-decoration: none;
+            border-radius: 50px;
+            transition: all 0.3s;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+        }
+        
+        .apply-btn-cta:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(0,0,0,0.3);
+        }
+        
+        .contact-section {
+            background: #f8f9fa;
+            padding: 60px 20px;
+        }
+        
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 30px;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        
+        .contact-card {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            text-align: center;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08);
+        }
+        
+        .contact-card .icon {
+            font-size: 2.5rem;
+            margin-bottom: 15px;
+        }
+        
+        .contact-card h3 {
+            color: #333;
+            margin-bottom: 10px;
+        }
+        
+        .contact-card p {
+            color: #666;
+            margin-bottom: 5px;
+        }
+        
+        .contact-card a {
+            color: #C41E3A;
+            text-decoration: none;
+            font-weight: 600;
+        }
+        
+        .contact-card a:hover {
+            text-decoration: underline;
+        }
+        
+        .footer {
+            background: #333;
+            color: white;
+            padding: 30px 20px;
+            text-align: center;
+        }
+        
+        .footer a {
+            color: #C41E3A;
+            text-decoration: none;
+        }
+        
+        @media (max-width: 768px) {
+            .hero h1 {
+                font-size: 2rem;
+            }
+            
+            .stats-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 20px;
+            }
+            
+            .stat-item h3 {
+                font-size: 1.8rem;
+            }
+            
+            .apply-btn-hero,
+            .apply-btn-cta {
+                padding: 15px 40px;
+                font-size: 1.2rem;
+            }
+            
+            .section-title h2 {
+                font-size: 1.8rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <div class="logo">
+            <img src="UL_Lafayette_Academic_Horizontal_1.jpg" alt="UL Lafayette Logo">
+        </div>
+        <span style="color: #C41E3A; font-weight: 700;">Student Success Hub</span>
+    </header>
+
+    <!-- Hamburger Button -->
+    <button class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay -->
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Slide-out Navigation Drawer -->
+    <nav class="nav-drawer">
+        <div class="nav-drawer-header">
+            <span>Student Success Hub</span>
+        </div>
+        <a href="index.html">🏠 Hub</a>
+        <a href="direct-admission.html" class="active">🎓 Direct Admission</a>
+        <a href="guided-enrollment.html">✓ Guided Enrollment</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="scholarships.html">💰 Scholarships</a>
+        <a href="support-services.html">🤝 Support Services</a>
+        <a href="workforce-pathways.html">💼 Workforce Pathways</a>
+    </nav>
+
+    <script>
+        function toggleNav() {
+            document.querySelector('.hamburger').classList.toggle('active');
+            document.querySelector('.nav-drawer').classList.toggle('active');
+            document.querySelector('.nav-overlay').classList.toggle('active');
+            document.body.style.overflow = document.querySelector('.nav-drawer').classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Your Future Starts Here</h1>
+            <p>Join over 17,000 students at Louisiana's most affordable top-tier university. 
+               Experience world-class education, vibrant campus life, and endless opportunities.</p>
+            <a href="https://louisiana.edu/apply" target="_blank" class="apply-btn-hero">Apply Now →</a>
+        </div>
+    </section>
+
+    <div class="container">
+        <div class="stats-bar">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <h3>Top 10%</h3>
+                    <p>Most Affordable Public Universities in the U.S.</p>
+                </div>
+                <div class="stat-item">
+                    <h3>200+</h3>
+                    <p>Degree Programs Available</p>
+                </div>
+                <div class="stat-item">
+                    <h3>17:1</h3>
+                    <p>Student-to-Faculty Ratio</p>
+                </div>
+                <div class="stat-item">
+                    <h3>$45M+</h3>
+                    <p>In Scholarships Awarded Annually</p>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="section">
+        <div class="section-title">
+            <h2>Why Choose UL Lafayette?</h2>
+            <p>Discover what makes us one of Louisiana's premier universities</p>
+        </div>
+        <div class="benefits-grid">
+            <div class="benefit-card">
+                <div class="benefit-icon">🎓</div>
+                <h3>Academic Excellence</h3>
+                <p>Carnegie R1 research institution with nationally ranked programs in engineering, nursing, computer science, and more.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">💰</div>
+                <h3>Affordable Education</h3>
+                <p>One of the most affordable universities in the nation with generous scholarships and financial aid opportunities.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🌟</div>
+                <h3>Career Success</h3>
+                <p>Strong industry partnerships and 90%+ job placement rate within 6 months of graduation.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🏠</div>
+                <h3>Vibrant Campus Life</h3>
+                <p>200+ student organizations, Division I athletics, and the rich culture of Cajun Country.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🔬</div>
+                <h3>Research Opportunities</h3>
+                <p>Undergraduate research programs, state-of-the-art facilities, and hands-on learning experiences.</p>
+            </div>
+            <div class="benefit-card">
+                <div class="benefit-icon">🤝</div>
+                <h3>Supportive Community</h3>
+                <p>Dedicated advisors, tutoring centers, and a welcoming Ragin' Cajuns family atmosphere.</p>
+            </div>
+        </div>
+    </section>
+
+    <section class="section requirements-section">
+        <div class="section-title">
+            <h2>What You'll Need to Apply</h2>
+            <p>Gather these items before starting your application</p>
+        </div>
+        <div class="requirements-grid">
+            <div class="requirement-card">
+                <h3>📋 First-Time Freshmen</h3>
+                <ul class="checklist">
+                    <li>High school transcript (official or unofficial to start)</li>
+                    <li>ACT or SAT scores (if available)</li>
+                    <li>Completed Louisiana Core 4 Curriculum</li>
+                    <li>Minimum 2.0 GPA (3.0+ for scholarship consideration)</li>
+                    <li>Proof of immunizations</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>🔄 Transfer Students</h3>
+                <ul class="checklist">
+                    <li>Official transcripts from all colleges attended</li>
+                    <li>Minimum 2.0 cumulative GPA</li>
+                    <li>Good academic standing at previous institution</li>
+                    <li>High school transcript (if fewer than 18 credit hours)</li>
+                    <li>Course descriptions for transfer credit evaluation</li>
+                </ul>
+            </div>
+            <div class="requirement-card">
+                <h3>🌍 International Students</h3>
+                <ul class="checklist">
+                    <li>Official academic transcripts (translated if needed)</li>
+                    <li>Proof of English proficiency (TOEFL/IELTS)</li>
+                    <li>Financial documentation</li>
+                    <li>Copy of passport</li>
+                    <li>Completed international student application</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section class="section deadlines-section">
+        <div class="section-title">
+            <h2>Important Deadlines</h2>
+            <p>Plan ahead and don't miss these key dates</p>
+        </div>
+        <div class="deadlines-grid">
+            <div class="deadline-card">
+                <h3>Fall 2026</h3>
+                <div class="date">July 15</div>
+                <div class="note">Priority deadline for scholarships</div>
+            </div>
+            <div class="deadline-card">
+                <h3>Spring 2027</h3>
+                <div class="date">December 1</div>
+                <div class="note">Priority deadline for scholarships</div>
+            </div>
+            <div class="deadline-card">
+                <h3>Summer 2027</h3>
+                <div class="date">May 1</div>
+                <div class="note">Priority deadline for enrollment</div>
+            </div>
+        </div>
+        <p style="text-align: center; margin-top: 30px; color: #666;">
+            <strong>Note:</strong> Applications are accepted on a rolling basis. Apply early for best scholarship consideration!
+        </p>
+    </section>
+
+    <section class="cta-section">
+        <h2>Ready to Become a Ragin' Cajun?</h2>
+        <p>Take the first step toward your future. Our application is free and takes about 15 minutes to complete.</p>
+        <a href="https://louisiana.edu/apply" target="_blank" class="apply-btn-cta">Start Your Application →</a>
+    </section>
+
+    <section class="contact-section">
+        <div class="section-title">
+            <h2>Need Help?</h2>
+            <p>Our admissions team is here to guide you through the process</p>
+        </div>
+        <div class="contact-grid">
+            <div class="contact-card">
+                <div class="icon">📞</div>
+                <h3>Call Us</h3>
+                <p>(337) 482-6473</p>
+                <p>Mon-Fri 8AM-5PM</p>
+            </div>
+            <div class="contact-card">
+                <div class="icon">📧</div>
+                <h3>Email Us</h3>
+                <a href="/cdn-cgi/l/email-protection#ccada8a1a5bfbfa5a3a2bf8ca0a3b9a5bfa5ada2ade2a9a8b9"><span class="__cf_email__" data-cfemail="08696c65617b7b6167667b4864677d617b61696669266d6c7d">[email&#160;protected]</span></a>
+                <p>We respond within 24 hours</p>
+            </div>
+            <div class="contact-card">
+                <div class="icon">🏢</div>
+                <h3>Visit Us</h3>
+                <p>Martin Hall, Room 126</p>
+                <a href="https://louisiana.edu/admissions-aid/visit-campus/campus-tours" target="_blank">Schedule a Tour →</a>
+            </div>
+        </div>
+    </section>
+
+    <footer class="footer

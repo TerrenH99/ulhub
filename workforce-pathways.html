@@ -1,0 +1,1222 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Workforce Pathways - UL Lafayette</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f7fa; }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        
+        .logo-text {
+            color: #C41E3A;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .back-btn {
+            background: #C41E3A;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        
+        /* Hamburger Menu & Navigation Drawer Styles */
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        .hamburger:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: #C41E3A;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .nav-drawer.active {
+            left: 0;
+        }
+        .nav-drawer-header {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 25px 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .nav-drawer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s;
+        }
+        .nav-drawer a:hover {
+            background: rgba(196, 30, 58, 0.08);
+            color: #C41E3A;
+            padding-left: 28px;
+        }
+        .nav-drawer a.active {
+            background: rgba(196, 30, 58, 0.12);
+            color: #C41E3A;
+            border-left: 4px solid #C41E3A;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .pathway-explorer {
+            background: white;
+            padding: 40px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 40px;
+        }
+        
+        .pathway-tabs {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 30px;
+            flex-wrap: wrap;
+        }
+        
+        .pathway-tab {
+            padding: 15px 30px;
+            background: #f3f4f6;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .pathway-tab.active {
+            background: #C41E3A;
+            color: white;
+        }
+        
+        .pathway-content {
+            display: none;
+        }
+        
+        .pathway-content.active {
+            display: block;
+        }
+        
+        .career-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 25px;
+            margin-top: 30px;
+        }
+        
+        .career-card {
+            background: #f9fafb;
+            padding: 30px;
+            border-radius: 8px;
+            border-left: 4px solid #C41E3A;
+            transition: all 0.3s;
+        }
+        
+        .career-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0,0,0,0.1);
+        }
+        
+        .career-card h4 {
+            color: #C41E3A;
+            font-size: 1.3rem;
+            margin-bottom: 10px;
+        }
+        
+        .salary-range {
+            background: #fce4e8;
+            color: #7f1d1d;
+            padding: 8px 16px;
+            border-radius: 20px;
+            font-weight: 700;
+            display: inline-block;
+            margin-top: 15px;
+        }
+        
+        .skills-needed {
+            margin-top: 20px;
+        }
+        
+        .skill-tag {
+            display: inline-block;
+            background: #dbeafe;
+            color: #1e3a8a;
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-right: 8px;
+            margin-top: 8px;
+        }
+        
+        .industry-partners {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        .partner-card {
+            background: white;
+            padding: 25px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            text-align: center;
+        }
+        
+        .partner-logo {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+        }
+        
+        .card h2 {
+            color: #C41E3A;
+            margin-bottom: 20px;
+        }
+        
+        .internship-listing {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+        }
+        
+        .internship-listing:last-child {
+            border-bottom: none;
+        }
+        
+        .internship-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+        }
+        
+        .company-badge {
+            background: #C41E3A;
+            color: white;
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 700;
+        }
+        
+        .apply-btn {
+            background: #C41E3A;
+            color: white;
+            padding: 8px 20px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+        
+        .apply-btn:hover {
+            background: #9B1830;
+        }
+
+        .loading-spinner {
+            text-align: center;
+            padding: 40px;
+            color: #666;
+            font-style: italic;
+        }
+
+        .error-message {
+            text-align: center;
+            padding: 30px;
+            background: #fef2f2;
+            border: 1px solid #fecaca;
+            border-radius: 8px;
+            color: #991b1b;
+        }
+
+        .job-listing {
+            border-bottom: 1px solid #e5e7eb;
+            padding: 20px 0;
+        }
+
+        .job-listing:last-child {
+            border-bottom: none;
+        }
+
+        .job-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: start;
+            margin-bottom: 10px;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .job-meta {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 10px;
+        }
+
+        .job-tag {
+            background: #f3f4f6;
+            color: #374151;
+            padding: 4px 10px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+
+        .job-tag.remote {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .job-tag.salary {
+            background: #fce4e8;
+            color: #7f1d1d;
+            font-weight: 600;
+        }
+        
+        .resources-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+        }
+        
+        a.resource-item {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 8px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: block;
+        }
+        
+        a.resource-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(196, 30, 58, 0.3);
+        }
+
+        a.resource-item h3,
+        a.resource-item p {
+            color: white;
+        }
+        
+        .resource-icon {
+            font-size: 3rem;
+            margin-bottom: 15px;
+        }
+        
+        .certification-grid {
+            display: grid;
+            gap: 20px;
+        }
+        
+        .certification-item {
+            background: #f9fafb;
+            padding: 25px;
+            border-radius: 8px;
+            border-left: 4px solid #C41E3A;
+        }
+
+        .cert-links {
+            margin-top: 15px;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+        }
+
+        .cert-link {
+            padding: 8px 16px;
+            border-radius: 6px;
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 600;
+            transition: all 0.3s;
+        }
+
+        .cert-link.official {
+            background: #C41E3A;
+            color: white;
+        }
+
+        .cert-link.official:hover {
+            background: #9B1830;
+        }
+
+        .cert-link.free {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .cert-link.free:hover {
+            background: #a7f3d0;
+        }
+
+        .cert-link.prep {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .cert-link.prep:hover {
+            background: #bfdbfe;
+        }
+        
+        .cert-badge {
+            padding: 5px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-left: 10px;
+            font-weight: 500;
+        }
+
+        .cert-badge.Technology {
+            background: #dbeafe;
+            color: #1e40af;
+        }
+
+        .cert-badge.Business {
+            background: #fef3c7;
+            color: #92400e;
+        }
+
+        .cert-badge.Finance {
+            background: #d1fae5;
+            color: #065f46;
+        }
+
+        .cert-badge.Cybersecurity {
+            background: #fce4e8;
+            color: #991b1b;
+        }
+
+        .cert-badge.Healthcare {
+            background: #ede9fe;
+            color: #5b21b6;
+        }
+
+        .cert-badge.Marketing {
+            background: #ffedd5;
+            color: #c2410c;
+        }
+
+        .cert-badge.Design {
+            background: #fce7f3;
+            color: #be185d;
+        }
+        
+        @media (max-width: 768px) {
+            .career-cards,
+            .industry-partners,
+            .resources-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .pathway-tabs {
+                flex-direction: column;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="UL_Lafayette_Academic_Horizontal_1.jpg" alt="UL Lafayette Logo">
+        <span style="color: #C41E3A; font-weight: 700;">Student Success Hub</span>
+    </header>
+
+    <!-- Hamburger Button -->
+    <button class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay -->
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Slide-out Navigation Drawer -->
+    <nav class="nav-drawer">
+        <div class="nav-drawer-header">
+            <span>Student Success Hub</span>
+        </div>
+        <a href="index.html">🏠 Hub</a>
+        <a href="direct-admission.html">🎓 Direct Admission</a>
+        <a href="guided-enrollment.html">✓ Guided Enrollment</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="scholarships.html">💰 Scholarships</a>
+        <a href="support-services.html">🤝 Support Services</a>
+        <a href="workforce-pathways.html" class="active">💼 Workforce Pathways</a>
+    </nav>
+
+    <script>
+        function toggleNav() {
+            document.querySelector('.hamburger').classList.toggle('active');
+            document.querySelector('.nav-drawer').classList.toggle('active');
+            document.querySelector('.nav-overlay').classList.toggle('active');
+            document.body.style.overflow = document.querySelector('.nav-drawer').classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+
+    <section class="hero">
+        <h1>Workforce Pathways & Career Development</h1>
+        <p>Explore careers, build skills, and connect with industry partners. Your future starts here.</p>
+    </section>
+
+    <div class="container">
+        <div class="pathway-explorer">
+            <h2 style="color: #C41E3A; margin-bottom: 10px;">Explore Career Pathways</h2>
+            <p style="color: #666; margin-bottom: 30px;">Career options refresh on each visit — reload to discover more opportunities!</p>
+            
+            <div class="pathway-tabs">
+                <button class="pathway-tab active" onclick="showPathway('technology')">Technology</button>
+                <button class="pathway-tab" onclick="showPathway('healthcare')">Healthcare</button>
+                <button class="pathway-tab" onclick="showPathway('business')">Business</button>
+                <button class="pathway-tab" onclick="showPathway('engineering')">Engineering</button>
+                <button class="pathway-tab" onclick="showPathway('education')">Education</button>
+            </div>
+
+            <div id="technology" class="pathway-content active">
+                <h3 style="margin-bottom: 20px;">Technology & Computer Science Careers</h3>
+                <div class="career-cards" id="technology-cards"></div>
+            </div>
+
+            <div id="healthcare" class="pathway-content">
+                <h3 style="margin-bottom: 20px;">Healthcare Careers</h3>
+                <div class="career-cards" id="healthcare-cards"></div>
+            </div>
+
+            <div id="business" class="pathway-content">
+                <h3 style="margin-bottom: 20px;">Business & Finance Careers</h3>
+                <div class="career-cards" id="business-cards"></div>
+            </div>
+
+            <div id="engineering" class="pathway-content">
+                <h3 style="margin-bottom: 20px;">Engineering Careers</h3>
+                <div class="career-cards" id="engineering-cards"></div>
+            </div>
+
+            <div id="education" class="pathway-content">
+                <h3 style="margin-bottom: 20px;">Education Careers</h3>
+                <div class="career-cards" id="education-cards"></div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Current Internship & Co-op Opportunities</h2>
+            <div style="margin-bottom: 25px; padding: 20px; background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%); border-radius: 10px; text-align: center;">
+                <p style="color: white; margin-bottom: 15px; font-size: 1.1rem;">Browse hundreds of real internships, co-ops, and job opportunities on Handshake</p>
+                <a href="https://louisiana.joinhandshake.com" target="_blank" style="display: inline-block; background: white; color: #C41E3A; padding: 15px 40px; border-radius: 8px; text-decoration: none; font-weight: 700; font-size: 1.1rem; transition: all 0.3s; box-shadow: 0 4px 15px rgba(0,0,0,0.2);">🔗 View Live Opportunities on Handshake</a>
+            </div>
+            <p style="color: #666; margin-bottom: 20px;">Live internship opportunities near Lafayette, LA:</p>
+            <div id="internships-container">
+                <div class="loading-spinner">Loading internships...</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Entry-Level Job Opportunities</h2>
+            <p style="color: #666; margin-bottom: 20px;">Full-time positions for recent graduates near Lafayette, LA:</p>
+            <div id="jobs-container">
+                <div class="loading-spinner">Loading job opportunities...</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Industry Partners & Employers</h2>
+            <p style="color: #666; margin-bottom: 20px;">Companies actively hiring in the Lafayette area:</p>
+            <div id="employers-container" class="industry-partners">
+                <div class="loading-spinner">Loading employers...</div>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Professional Development Resources</h2>
+            <div class="resources-grid">
+                <a href="https://career.louisiana.edu/students-alumni/job-search-preparation/resume-writing-tips" target="_blank" class="resource-item">
+                    <div class="resource-icon">📝</div>
+                    <h3>Resume Writing Tips</h3>
+                    <p>UL Lafayette's guide to creating effective resumes</p>
+                </a>
+                <a href="https://louisiana.joinhandshake.com/articles/31043" target="_blank" class="resource-item">
+                    <div class="resource-icon">🎤</div>
+                    <h3>Interview Prep</h3>
+                    <p>Practice with mock interviews and get feedback</p>
+                </a>
+                <a href="https://www.linkedin.com/learning/learning-linkedin-for-students" target="_blank" class="resource-item">
+                    <div class="resource-icon">🌐</div>
+                    <h3>LinkedIn for Students</h3>
+                    <p>Free LinkedIn Learning course for students</p>
+                </a>
+                <a href="https://louisiana.joinhandshake.com/events" target="_blank" class="resource-item">
+                    <div class="resource-icon">🤝</div>
+                    <h3>Networking Events</h3>
+                    <p>Find career fairs and employer events on Handshake</p>
+                </a>
+                <a href="https://www.glassdoor.com/Salaries/index.htm" target="_blank" class="resource-item">
+                    <div class="resource-icon">📊</div>
+                    <h3>Salary Research</h3>
+                    <p>Research salaries by job title and location</p>
+                </a>
+                <a href="https://louisiana.edu/career/students-alumni/major-and-career-exploration" target="_blank" class="resource-item">
+                    <div class="resource-icon">🎯</div>
+                    <h3>Career Assessments</h3>
+                    <p>TypeFocus, Choices360 & CliftonStrengths via Handshake</p>
+                </a>
+            </div>
+        </div>
+
+        <div class="card">
+            <h2>Industry Certifications & Credentials</h2>
+            <p style="color: #666; margin-bottom: 20px;">Featured certifications refresh on each visit. Explore credentials that can boost your career:</p>
+            <div id="certifications-container" class="certification-grid">
+                <div class="loading-spinner">Loading certifications...</div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        function showPathway(pathwayId) {
+            // Hide all pathway contents
+            document.querySelectorAll('.pathway-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            
+            // Remove active class from all tabs
+            document.querySelectorAll('.pathway-tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+            
+            // Show selected pathway
+            document.getElementById(pathwayId).classList.add('active');
+            
+            // Add active class to clicked tab
+            event.target.classList.add('active');
+        }
+
+        // Career Pathway Data
+        const careerPathways = {
+            technology: [
+                { title: "Software Developer", description: "Design, develop, and maintain software applications and systems.", salary: "$75,000 - $130,000", skills: ["Python", "JavaScript", "SQL", "Problem Solving"] },
+                { title: "Data Analyst", description: "Analyze complex data sets to help organizations make informed decisions.", salary: "$60,000 - $95,000", skills: ["Excel", "SQL", "Tableau", "Statistics"] },
+                { title: "Cybersecurity Specialist", description: "Protect computer systems and networks from cyber threats and attacks.", salary: "$80,000 - $140,000", skills: ["Network Security", "Ethical Hacking", "Risk Analysis"] },
+                { title: "Cloud Solutions Architect", description: "Design and implement cloud infrastructure solutions for organizations.", salary: "$110,000 - $160,000", skills: ["AWS", "Azure", "DevOps", "System Design"] },
+                { title: "Machine Learning Engineer", description: "Build and deploy AI/ML models to solve complex business problems.", salary: "$100,000 - $150,000", skills: ["Python", "TensorFlow", "Statistics", "Deep Learning"] },
+                { title: "Full Stack Developer", description: "Build complete web applications from frontend to backend systems.", salary: "$80,000 - $130,000", skills: ["React", "Node.js", "Databases", "APIs"] },
+                { title: "Database Administrator", description: "Manage and optimize database systems for performance and security.", salary: "$70,000 - $110,000", skills: ["SQL", "Oracle", "Performance Tuning", "Backup/Recovery"] },
+                { title: "DevOps Engineer", description: "Streamline development and deployment processes through automation.", salary: "$90,000 - $140,000", skills: ["Docker", "Kubernetes", "CI/CD", "Linux"] },
+                { title: "IT Project Manager", description: "Lead technology projects from inception to successful completion.", salary: "$85,000 - $125,000", skills: ["Agile", "Scrum", "Stakeholder Management", "Budgeting"] },
+                { title: "UX/UI Designer", description: "Create intuitive and engaging user experiences for digital products.", salary: "$65,000 - $110,000", skills: ["Figma", "User Research", "Prototyping", "Visual Design"] },
+                { title: "Network Engineer", description: "Design, implement, and maintain computer network infrastructure.", salary: "$70,000 - $110,000", skills: ["Cisco", "Routing", "Firewalls", "Network Security"] },
+                { title: "Business Intelligence Analyst", description: "Transform data into actionable insights for strategic decisions.", salary: "$70,000 - $105,000", skills: ["Power BI", "SQL", "Data Modeling", "Reporting"] }
+            ],
+            healthcare: [
+                { title: "Registered Nurse", description: "Provide patient care, health education, and emotional support.", salary: "$65,000 - $95,000", skills: ["Patient Care", "Critical Thinking", "Communication"] },
+                { title: "Healthcare Administrator", description: "Manage healthcare facilities, departments, or specific clinical areas.", salary: "$70,000 - $110,000", skills: ["Leadership", "Healthcare Policy", "Budgeting"] },
+                { title: "Physical Therapist", description: "Help patients improve mobility and manage pain through physical treatment.", salary: "$75,000 - $100,000", skills: ["Anatomy", "Patient Assessment", "Rehabilitation"] },
+                { title: "Medical Laboratory Technician", description: "Perform tests and analyze samples to help diagnose diseases.", salary: "$45,000 - $65,000", skills: ["Lab Equipment", "Quality Control", "Attention to Detail"] },
+                { title: "Occupational Therapist", description: "Help patients develop or recover daily living and work skills.", salary: "$72,000 - $95,000", skills: ["Patient Evaluation", "Treatment Planning", "Adaptive Equipment"] },
+                { title: "Pharmacist", description: "Dispense medications and provide drug information to patients.", salary: "$110,000 - $140,000", skills: ["Pharmacology", "Patient Counseling", "Drug Interactions"] },
+                { title: "Health Informatics Specialist", description: "Manage healthcare data systems and electronic health records.", salary: "$65,000 - $95,000", skills: ["EHR Systems", "Data Analysis", "HIPAA Compliance"] },
+                { title: "Respiratory Therapist", description: "Evaluate and treat patients with breathing disorders.", salary: "$55,000 - $75,000", skills: ["Ventilator Management", "Patient Assessment", "Emergency Care"] },
+                { title: "Speech-Language Pathologist", description: "Diagnose and treat communication and swallowing disorders.", salary: "$70,000 - $95,000", skills: ["Speech Therapy", "Assessment", "Treatment Planning"] },
+                { title: "Radiology Technologist", description: "Perform diagnostic imaging examinations like X-rays and CT scans.", salary: "$55,000 - $80,000", skills: ["Imaging Equipment", "Patient Positioning", "Radiation Safety"] },
+                { title: "Clinical Research Coordinator", description: "Manage clinical trials and ensure regulatory compliance.", salary: "$50,000 - $75,000", skills: ["FDA Regulations", "Data Management", "Protocol Development"] },
+                { title: "Nurse Practitioner", description: "Provide advanced nursing care including diagnosis and treatment.", salary: "$95,000 - $130,000", skills: ["Advanced Assessment", "Prescribing", "Patient Education"] }
+            ],
+            business: [
+                { title: "Financial Analyst", description: "Analyze financial data and provide investment recommendations.", salary: "$65,000 - $100,000", skills: ["Financial Modeling", "Excel", "Data Analysis"] },
+                { title: "Marketing Manager", description: "Develop and execute marketing strategies to promote products and services.", salary: "$70,000 - $120,000", skills: ["Digital Marketing", "Analytics", "Strategy"] },
+                { title: "Human Resources Manager", description: "Oversee recruitment, training, and employee relations.", salary: "$68,000 - $105,000", skills: ["Employee Relations", "Compliance", "Leadership"] },
+                { title: "Management Consultant", description: "Help organizations improve performance and solve complex problems.", salary: "$85,000 - $150,000", skills: ["Problem Solving", "Strategy", "Presentation Skills"] },
+                { title: "Accountant", description: "Prepare and examine financial records for accuracy and compliance.", salary: "$55,000 - $85,000", skills: ["GAAP", "Tax Preparation", "Auditing"] },
+                { title: "Supply Chain Manager", description: "Oversee the flow of goods from suppliers to customers.", salary: "$75,000 - $115,000", skills: ["Logistics", "Inventory Management", "Vendor Relations"] },
+                { title: "Business Analyst", description: "Bridge the gap between IT and business through data analysis.", salary: "$65,000 - $95,000", skills: ["Requirements Gathering", "Process Improvement", "SQL"] },
+                { title: "Product Manager", description: "Guide product development from conception to market launch.", salary: "$90,000 - $140,000", skills: ["Product Strategy", "User Research", "Roadmapping"] },
+                { title: "Investment Banker", description: "Help companies raise capital and execute financial transactions.", salary: "$100,000 - $200,000", skills: ["Financial Analysis", "Valuation", "Deal Structuring"] },
+                { title: "Operations Manager", description: "Ensure business operations run smoothly and efficiently.", salary: "$65,000 - $100,000", skills: ["Process Optimization", "Team Management", "Quality Control"] },
+                { title: "Risk Analyst", description: "Identify and assess potential risks to organizational assets.", salary: "$60,000 - $95,000", skills: ["Risk Assessment", "Data Analysis", "Regulatory Compliance"] },
+                { title: "Sales Manager", description: "Lead sales teams and develop strategies to meet revenue goals.", salary: "$70,000 - $130,000", skills: ["Sales Strategy", "Team Leadership", "CRM Tools"] }
+            ],
+            engineering: [
+                { title: "Mechanical Engineer", description: "Design, develop, and test mechanical devices and systems.", salary: "$72,000 - $110,000", skills: ["CAD", "Thermodynamics", "Materials Science"] },
+                { title: "Petroleum Engineer", description: "Design and develop methods for extracting oil and gas.", salary: "$95,000 - $150,000", skills: ["Reservoir Engineering", "Drilling", "Data Analysis"] },
+                { title: "Civil Engineer", description: "Design and oversee construction of infrastructure projects.", salary: "$70,000 - $105,000", skills: ["AutoCAD", "Project Management", "Structural Analysis"] },
+                { title: "Electrical Engineer", description: "Design and develop electrical systems and equipment.", salary: "$75,000 - $115,000", skills: ["Circuit Design", "Power Systems", "PLC Programming"] },
+                { title: "Chemical Engineer", description: "Design processes for manufacturing chemicals and products.", salary: "$80,000 - $120,000", skills: ["Process Design", "Safety Systems", "Quality Control"] },
+                { title: "Environmental Engineer", description: "Develop solutions to environmental problems and sustainability.", salary: "$65,000 - $100,000", skills: ["Environmental Regulations", "Remediation", "Impact Assessment"] },
+                { title: "Industrial Engineer", description: "Optimize complex systems and processes for efficiency.", salary: "$70,000 - $105,000", skills: ["Lean Manufacturing", "Six Sigma", "Process Optimization"] },
+                { title: "Aerospace Engineer", description: "Design aircraft, spacecraft, and related systems.", salary: "$85,000 - $130,000", skills: ["Aerodynamics", "Propulsion", "Structural Analysis"] },
+                { title: "Biomedical Engineer", description: "Design medical devices and improve healthcare technology.", salary: "$70,000 - $110,000", skills: ["Medical Devices", "Biomechanics", "Regulatory Affairs"] },
+                { title: "Structural Engineer", description: "Ensure buildings and structures can withstand loads and forces.", salary: "$72,000 - $110,000", skills: ["Structural Analysis", "Building Codes", "STAAD/SAP2000"] },
+                { title: "Manufacturing Engineer", description: "Improve manufacturing processes and production systems.", salary: "$68,000 - $100,000", skills: ["Process Engineering", "Quality Assurance", "Automation"] },
+                { title: "Controls Engineer", description: "Design and implement control systems for automated processes.", salary: "$75,000 - $115,000", skills: ["PLC/SCADA", "Automation", "Instrumentation"] }
+            ],
+            education: [
+                { title: "Elementary Teacher", description: "Educate young students in core subjects and social development.", salary: "$45,000 - $65,000", skills: ["Classroom Management", "Curriculum Design", "Communication"] },
+                { title: "School Counselor", description: "Support students' academic, career, and social-emotional development.", salary: "$50,000 - $72,000", skills: ["Counseling", "Crisis Intervention", "Assessment"] },
+                { title: "Instructional Designer", description: "Create educational programs and learning materials.", salary: "$60,000 - $90,000", skills: ["Educational Technology", "Content Development", "Assessment Design"] },
+                { title: "High School Teacher", description: "Teach specialized subjects to prepare students for college and careers.", salary: "$48,000 - $70,000", skills: ["Subject Expertise", "Student Engagement", "Assessment"] },
+                { title: "Special Education Teacher", description: "Work with students who have diverse learning needs.", salary: "$47,000 - $68,000", skills: ["IEP Development", "Differentiation", "Patience"] },
+                { title: "College Professor", description: "Teach and conduct research at the university level.", salary: "$60,000 - $120,000", skills: ["Research", "Lecturing", "Academic Writing"] },
+                { title: "Education Administrator", description: "Manage school operations and educational programs.", salary: "$70,000 - $110,000", skills: ["Leadership", "Budget Management", "Policy Development"] },
+                { title: "Curriculum Developer", description: "Design and evaluate educational curricula and materials.", salary: "$55,000 - $85,000", skills: ["Curriculum Design", "Educational Standards", "Assessment"] },
+                { title: "Educational Technology Specialist", description: "Integrate technology into educational environments.", salary: "$55,000 - $80,000", skills: ["LMS Administration", "EdTech Tools", "Training"] },
+                { title: "Adult Education Instructor", description: "Teach skills and courses to adult learners.", salary: "$45,000 - $65,000", skills: ["Adult Learning Theory", "Workforce Development", "Communication"] },
+                { title: "Academic Advisor", description: "Guide students in academic planning and career preparation.", salary: "$45,000 - $60,000", skills: ["Advising", "Program Knowledge", "Student Support"] },
+                { title: "Corporate Trainer", description: "Develop and deliver training programs for organizations.", salary: "$55,000 - $85,000", skills: ["Training Design", "Facilitation", "Needs Assessment"] }
+            ]
+        };
+
+        // Function to render career cards
+        function renderCareerCard(career) {
+            return `
+                <div class="career-card">
+                    <h4>${career.title}</h4>
+                    <p>${career.description}</p>
+                    <div class="salary-range">${career.salary}</div>
+                    <div class="skills-needed">
+                        <strong>Skills Needed:</strong>
+                        <div>
+                            ${career.skills.map(skill => `<span class="skill-tag">${skill}</span>`).join('')}
+                        </div>
+                    </div>
+                </div>
+            `;
+        }
+
+        // Function to shuffle and load career pathways
+        function loadCareerPathways() {
+            Object.keys(careerPathways).forEach(pathway => {
+                const container = document.getElementById(`${pathway}-cards`);
+                if (container) {
+                    const shuffled = shuffleArray(careerPathways[pathway]);
+                    const selected = shuffled.slice(0, 3); // Show 3 random careers
+                    container.innerHTML = selected.map(career => renderCareerCard(career)).join('');
+                }
+            });
+        }
+
+        // JSearch API Configuration
+        const JSEARCH_API_KEY = '78c4216346mshbd308d9806bd5a6p12ed01jsnbc83fded3bc4';
+        const JSEARCH_HOST = 'jsearch.p.rapidapi.com';
+
+        // Store employers for the partners section
+        let allEmployers = new Set();
+
+        // Fetch internships
+        async function fetchInternships() {
+            const container = document.getElementById('internships-container');
+            try {
+                const response = await fetch('https://jsearch.p.rapidapi.com/search?query=intern%20in%20Lafayette%2C%20Louisiana&page=1&num_pages=1&date_posted=month', {
+                    method: 'GET',
+                    headers: {
+                        'X-RapidAPI-Key': JSEARCH_API_KEY,
+                        'X-RapidAPI-Host': JSEARCH_HOST
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.data && data.data.length > 0) {
+                    container.innerHTML = data.data.slice(0, 6).map(job => {
+                        // Track employer
+                        if (job.employer_name) {
+                            allEmployers.add(JSON.stringify({
+                                name: job.employer_name,
+                                logo: job.employer_logo
+                            }));
+                        }
+                        return createJobListing(job);
+                    }).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No internships found currently. Check back soon or visit Handshake for more opportunities!</p>';
+                }
+            } catch (error) {
+                console.error('Error fetching internships:', error);
+                container.innerHTML = '<div class="error-message">Unable to load internships. Please try again later or visit Handshake for opportunities.</div>';
+            }
+        }
+
+        // Fetch entry-level jobs
+        async function fetchJobs() {
+            const container = document.getElementById('jobs-container');
+            try {
+                const response = await fetch('https://jsearch.p.rapidapi.com/search?query=entry%20level%20jobs%20in%20Lafayette%2C%20Louisiana&page=1&num_pages=1&date_posted=month', {
+                    method: 'GET',
+                    headers: {
+                        'X-RapidAPI-Key': JSEARCH_API_KEY,
+                        'X-RapidAPI-Host': JSEARCH_HOST
+                    }
+                });
+                const data = await response.json();
+                
+                if (data.data && data.data.length > 0) {
+                    container.innerHTML = data.data.slice(0, 6).map(job => {
+                        // Track employer
+                        if (job.employer_name) {
+                            allEmployers.add(JSON.stringify({
+                                name: job.employer_name,
+                                logo: job.employer_logo
+                            }));
+                        }
+                        return createJobListing(job);
+                    }).join('');
+                } else {
+                    container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px;">No entry-level jobs found currently. Check back soon or visit Handshake for more opportunities!</p>';
+                }
+                
+                // Update employers section after jobs are loaded
+                updateEmployersSection();
+            } catch (error) {
+                console.error('Error fetching jobs:', error);
+                container.innerHTML = '<div class="error-message">Unable to load jobs. Please try again later or visit Handshake for opportunities.</div>';
+            }
+        }
+
+        // Create job listing HTML
+        function createJobListing(job) {
+            const salary = job.job_min_salary && job.job_max_salary 
+                ? `$${(job.job_min_salary/1000).toFixed(0)}K - $${(job.job_max_salary/1000).toFixed(0)}K` 
+                : job.job_min_salary 
+                    ? `$${(job.job_min_salary/1000).toFixed(0)}K+`
+                    : null;
+            
+            const location = job.job_city && job.job_state 
+                ? `${job.job_city}, ${job.job_state}` 
+                : job.job_is_remote ? 'Remote' : 'Location not specified';
+            
+            const employmentType = job.job_employment_type 
+                ? job.job_employment_type.replace('_', ' ').replace(/\b\w/g, l => l.toUpperCase())
+                : '';
+
+            return `
+                <div class="job-listing">
+                    <div class="job-header">
+                        <div>
+                            <h3 style="margin-bottom: 5px;">${job.job_title}</h3>
+                            <span class="company-badge">${job.employer_name || 'Company'}</span>
+                        </div>
+                        <a href="${job.job_apply_link}" target="_blank" class="apply-btn">Apply Now</a>
+                    </div>
+                    <div class="job-meta">
+                        <span class="job-tag">📍 ${location}</span>
+                        ${employmentType ? `<span class="job-tag">💼 ${employmentType}</span>` : ''}
+                        ${job.job_is_remote ? '<span class="job-tag remote">🏠 Remote</span>' : ''}
+                        ${salary ? `<span class="job-tag salary">${salary}</span>` : ''}
+                    </div>
+                    <p style="color: #666; font-size: 0.95rem;">${truncateText(job.job_description, 200)}</p>
+                </div>
+            `;
+        }
+
+        // Truncate text helper
+        function truncateText(text, maxLength) {
+            if (!text) return 'No description available.';
+            if (text.length <= maxLength) return text;
+            return text.substring(0, maxLength).trim() + '...';
+        }
+
+        // Get industry icon based on company name
+        function getIndustryIcon(name) {
+            const nameLower = name.toLowerCase();
+            if (nameLower.includes('health') || nameLower.includes('medical') || nameLower.includes('hospital') || nameLower.includes('care')) return '🏥';
+            if (nameLower.includes('bank') || nameLower.includes('financial') || nameLower.includes('insurance')) return '🏦';
+            if (nameLower.includes('tech') || nameLower.includes('software') || nameLower.includes('it ') || nameLower.includes('digital')) return '💻';
+            if (nameLower.includes('energy') || nameLower.includes('oil') || nameLower.includes('gas')) return '⚡';
+            if (nameLower.includes('school') || nameLower.includes('education') || nameLower.includes('university')) return '🎓';
+            if (nameLower.includes('restaurant') || nameLower.includes('food') || nameLower.includes('cafe')) return '🍽️';
+            if (nameLower.includes('retail') || nameLower.includes('store') || nameLower.includes('shop')) return '🛒';
+            if (nameLower.includes('construction') || nameLower.includes('build')) return '🏗️';
+            if (nameLower.includes('manufacturing') || nameLower.includes('factory')) return '🏭';
+            return '🏢';
+        }
+
+        // Update employers section
+        function updateEmployersSection() {
+            const container = document.getElementById('employers-container');
+            const employers = Array.from(allEmployers).map(e => JSON.parse(e));
+            
+            if (employers.length > 0) {
+                // Get unique employers (max 8)
+                const uniqueEmployers = employers.slice(0, 8);
+                container.innerHTML = uniqueEmployers.map(employer => `
+                    <div class="partner-card">
+                        ${employer.logo 
+                            ? `<img src="${employer.logo}" alt="${employer.name}" style="height: 50px; width: auto; margin-bottom: 15px; object-fit: contain;">` 
+                            : `<div class="partner-logo">${getIndustryIcon(employer.name)}</div>`
+                        }
+                        <h4>${employer.name}</h4>
+                        <p style="color: #666; font-size: 0.9rem;">Currently Hiring</p>
+                    </div>
+                `).join('');
+            } else {
+                container.innerHTML = '<p style="color: #666; text-align: center; padding: 20px; grid-column: 1/-1;">Employer information loading...</p>';
+            }
+        }
+
+        // Certifications Database
+        const allCertifications = [
+            {
+                name: "AWS Certified Solutions Architect",
+                category: "Technology",
+                description: "Validate your ability to design distributed systems on AWS. Highly valued by tech employers.",
+                prepTime: "3-6 months",
+                cost: "$150",
+                officialUrl: "https://aws.amazon.com/certification/certified-solutions-architect-associate/",
+                freeUrl: "https://aws.amazon.com/training/learn-about/architect/",
+                prepUrl: "https://www.coursera.org/professional-certificates/aws-cloud-solutions-architect",
+                freeLabel: "Free Training",
+                prepLabel: "Coursera Prep"
+            },
+            {
+                name: "Project Management Professional (PMP)",
+                category: "Business",
+                description: "Globally recognized certification for project managers across all industries.",
+                prepTime: "6-12 months",
+                cost: "$555",
+                officialUrl: "https://www.pmi.org/certifications/project-management-pmp",
+                freeUrl: "https://www.pmi.org/learning/training-development/free-elearning-courses",
+                prepUrl: "https://www.coursera.org/professional-certificates/google-project-management",
+                freeLabel: "Free Resources",
+                prepLabel: "Google PM Cert"
+            },
+            {
+                name: "Certified Public Accountant (CPA)",
+                category: "Finance",
+                description: "Essential credential for accounting professionals seeking advanced opportunities.",
+                prepTime: "12-18 months",
+                cost: "$1,000+",
+                officialUrl: "https://www.aicpa-cima.com/resources/landing/cpa-exam",
+                freeUrl: "https://cpaboard.state.la.us/",
+                prepUrl: "https://www.becker.com/cpa-review",
+                freeLabel: "Louisiana CPA Board",
+                prepLabel: "Becker CPA Prep"
+            },
+            {
+                name: "Google Data Analytics Certificate",
+                category: "Technology",
+                description: "Entry-level credential for aspiring data analysts. Learn industry-standard tools.",
+                prepTime: "6 months",
+                cost: "$300",
+                officialUrl: "https://grow.google/certificates/data-analytics/",
+                freeUrl: "https://www.coursera.org/professional-certificates/google-data-analytics",
+                prepUrl: "https://skillshop.withgoogle.com/",
+                freeLabel: "Coursera Program",
+                prepLabel: "Google Skillshop"
+            },
+            {
+                name: "CompTIA Security+",
+                category: "Cybersecurity",
+                description: "Foundational certification for IT security professionals and career changers.",
+                prepTime: "3-6 months",
+                cost: "$370",
+                officialUrl: "https://www.comptia.org/certifications/security",
+                freeUrl: "https://www.professormesser.com/security-plus/sy0-701/sy0-701-video/sy0-701-comptia-security-plus-course/",
+                prepUrl: "https://www.udemy.com/topic/comptia-security/",
+                freeLabel: "Free Videos",
+                prepLabel: "Udemy Courses"
+            },
+            {
+                name: "Google UX Design Certificate",
+                category: "Design",
+                description: "Learn the foundations of UX design including user research, wireframing, and prototyping.",
+                prepTime: "6 months",
+                cost: "$300",
+                officialUrl: "https://grow.google/certificates/ux-design/",
+                freeUrl: "https://www.coursera.org/professional-certificates/google-ux-design",
+                prepUrl: "https://www.figma.com/resources/learn-design/",
+                freeLabel: "Coursera Program",
+                prepLabel: "Figma Tutorials"
+            },
+            {
+                name: "Certified ScrumMaster (CSM)",
+                category: "Business",
+                description: "Learn Scrum framework and become an effective Scrum team facilitator.",
+                prepTime: "1-2 months",
+                cost: "$500-800",
+                officialUrl: "https://www.scrumalliance.org/get-certified/scrum-master-track/certified-scrummaster",
+                freeUrl: "https://www.scrum.org/resources/what-is-scrum",
+                prepUrl: "https://www.udemy.com/topic/scrum/",
+                freeLabel: "Scrum Guide",
+                prepLabel: "Udemy Courses"
+            },
+            {
+                name: "Cisco CCNA",
+                category: "Technology",
+                description: "Industry-standard certification for network administrators and engineers.",
+                prepTime: "3-6 months",
+                cost: "$330",
+                officialUrl: "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+                freeUrl: "https://www.netacad.com/",
+                prepUrl: "https://www.udemy.com/topic/cisco-ccna/",
+                freeLabel: "Cisco NetAcad",
+                prepLabel: "Udemy Courses"
+            },
+            {
+                name: "Microsoft Azure Fundamentals (AZ-900)",
+                category: "Technology",
+                description: "Entry-level certification for cloud computing concepts and Azure services.",
+                prepTime: "1-2 months",
+                cost: "$99",
+                officialUrl: "https://learn.microsoft.com/en-us/certifications/azure-fundamentals/",
+                freeUrl: "https://learn.microsoft.com/en-us/training/paths/az-900-describe-cloud-concepts/",
+                prepUrl: "https://www.coursera.org/learn/microsoft-azure-fundamentals-describe-cloud-concepts",
+                freeLabel: "MS Learn Free",
+                prepLabel: "Coursera Prep"
+            },
+            {
+                name: "Certified Information Systems Security Professional (CISSP)",
+                category: "Cybersecurity",
+                description: "Advanced certification for experienced security practitioners and managers.",
+                prepTime: "6-12 months",
+                cost: "$749",
+                officialUrl: "https://www.isc2.org/certifications/cissp",
+                freeUrl: "https://www.isc2.org/certifications/cissp/cissp-study-resources",
+                prepUrl: "https://www.udemy.com/topic/cissp/",
+                freeLabel: "ISC2 Resources",
+                prepLabel: "Udemy Courses"
+            },
+            {
+                name: "Salesforce Administrator",
+                category: "Technology",
+                description: "Learn to configure and manage Salesforce CRM. High demand across industries.",
+                prepTime: "2-4 months",
+                cost: "$200",
+                officialUrl: "https://trailhead.salesforce.com/en/credentials/administrator",
+                freeUrl: "https://trailhead.salesforce.com/",
+                prepUrl: "https://www.udemy.com/topic/salesforce/",
+                freeLabel: "Trailhead Free",
+                prepLabel: "Udemy Courses"
+            },
+            {
+                name: "HubSpot Inbound Marketing",
+                category: "Marketing",
+                description: "Learn inbound marketing methodology, content strategy, and lead nurturing.",
+                prepTime: "1-2 weeks",
+                cost: "Free",
+                officialUrl: "https://academy.hubspot.com/courses/inbound-marketing",
+                freeUrl: "https://academy.hubspot.com/",
+                prepUrl: "https://blog.hubspot.com/marketing",
+                freeLabel: "HubSpot Academy",
+                prepLabel: "HubSpot Blog"
+            },
+            {
+                name: "Google Cybersecurity Certificate",
+                category: "Cybersecurity",
+                description: "Entry-level cybersecurity skills including threat detection and incident response.",
+                prepTime: "6 months",
+                cost: "$300",
+                officialUrl: "https://grow.google/certificates/cybersecurity/",
+                freeUrl: "https://www.coursera.org/professional-certificates/google-cybersecurity",
+                prepUrl: "https://www.cybrary.it/",
+                freeLabel: "Coursera Program",
+                prepLabel: "Cybrary"
+            },
+            {
+                name: "Tableau Desktop Specialist",
+                category: "Technology",
+                description: "Validate your skills in data visualization and Tableau software.",
+                prepTime: "2-3 months",
+                cost: "$100",
+                officialUrl: "https://www.tableau.com/learn/certification/desktop-specialist",
+                freeUrl: "https://www.tableau.com/learn/training/20201",
+                prepUrl: "https://www.udemy.com/topic/tableau/",
+                freeLabel: "Tableau Free Training",
+                prepLabel: "Udemy Courses"
+            },
+            {
+                name: "Certified Nursing Assistant (CNA)",
+                category: "Healthcare",
+                description: "Entry-level healthcare certification for patient care and clinical settings.",
+                prepTime: "4-12 weeks",
+                cost: "$500-1,500",
+                officialUrl: "https://www.lsbn.state.la.us/",
+                freeUrl: "https://www.khanacademy.org/science/health-and-medicine",
+                prepUrl: "https://www.redcross.org/take-a-class/cna",
+                freeLabel: "Khan Academy",
+                prepLabel: "Red Cross Training"
+            },
+            {
+                name: "Six Sigma Green Belt",
+                category: "Business",
+                description: "Process improvement methodology used across manufacturing and service industries.",
+                prepTime: "2-3 months",
+                cost: "$300-500",
+                officialUrl: "https://asq.org/cert/six-sigma-green-belt",
+                freeUrl: "https://www.sixsigmaonline.org/six-sigma-training-certification-information/",
+                prepUrl: "https://www.coursera.org/specializations/six-sigma-green-belt",
+                freeLabel: "Free Resources",
+                prepLabel: "Coursera Prep"
+            },
+            {
+                name: "Python Institute PCEP",
+                category: "Technology",
+                description: "Entry-level Python programming certification for aspiring developers.",
+                prepTime: "1-3 months",
+                cost: "$71",
+                officialUrl: "https://pythoninstitute.org/pcep",
+                freeUrl: "https://www.python.org/about/gettingstarted/",
+                prepUrl: "https://www.codecademy.com/learn/learn-python-3",
+                freeLabel: "Python.org Docs",
+                prepLabel: "Codecademy"
+            },
+            {
+                name: "Meta Social Media Marketing",
+                category: "Marketing",
+                description: "Learn social media strategy, content creation, and advertising on Meta platforms.",
+                prepTime: "5-6 months",
+                cost: "$300",
+                officialUrl: "https://www.coursera.org/professional-certificates/facebook-social-media-marketing",
+                freeUrl: "https://www.facebook.com/business/learn",
+                prepUrl: "https://skillshop.withgoogle.com/",
+                freeLabel: "Meta Blueprint",
+                prepLabel: "Google Skillshop"
+            }
+        ];
+
+        // Shuffle array function
+        function shuffleArray(array) {
+            const shuffled = [...array];
+            for (let i = shuffled.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+            }
+            return shuffled;
+        }
+
+        // Load random certifications
+        function loadCertifications() {
+            const container = document.getElementById('certifications-container');
+            const shuffled = shuffleArray(allCertifications);
+            const selected = shuffled.slice(0, 5); // Show 5 random certifications
+            
+            container.innerHTML = selected.map(cert => `
+                <div class="certification-item">
+                    <h4>${cert.name} <span class="cert-badge ${cert.category}">${cert.category}</span></h4>
+                    <p>${cert.description}</p>
+                    <p style="margin-top: 10px; color: #666;"><strong>Preparation:</strong> ${cert.prepTime} | <strong>Cost:</strong> ${cert.cost}</p>
+                    <div class="cert-links">
+                        <a href="${cert.officialUrl}" target="_blank" class="cert-link official">Official Site</a>
+                        <a href="${cert.freeUrl}" target="_blank" class="cert-link free">${cert.freeLabel}</a>
+                        <a href="${cert.prepUrl}" target="_blank" class="cert-link prep">${cert.prepLabel}</a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Initialize on page load
+        document.addEventListener('DOMContentLoaded', function() {
+            loadCareerPathways();
+            fetchInternships();
+            fetchJobs();
+            loadCertifications();
+        });
+    </script>
+</body>
+</html>

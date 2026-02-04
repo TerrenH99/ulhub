@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Support Services - UL Lafayette</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #f5f5f5; }
+        
+        .header {
+            background: white;
+            padding: 20px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            border-bottom: 3px solid #C41E3A;
+        }
+        
+        .logo-text {
+            color: #C41E3A;
+            font-size: 1.5rem;
+            font-weight: 700;
+        }
+
+        .header img {
+            height: 50px;
+            width: auto;
+        }
+        
+        .back-btn {
+            background: #C41E3A;
+            color: white;
+            padding: 10px 20px;
+            text-decoration: none;
+            border-radius: 5px;
+        }
+        
+        /* Hamburger Menu & Navigation Drawer Styles */
+        .hamburger {
+            position: fixed;
+            top: 20px;
+            left: 20px;
+            z-index: 1001;
+            background: white;
+            border: none;
+            border-radius: 8px;
+            padding: 12px;
+            cursor: pointer;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.15);
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+            transition: all 0.3s;
+        }
+        .hamburger:hover {
+            box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+        }
+        .hamburger span {
+            display: block;
+            width: 24px;
+            height: 3px;
+            background: #C41E3A;
+            border-radius: 2px;
+            transition: all 0.3s;
+        }
+        .hamburger.active span:nth-child(1) {
+            transform: rotate(45deg) translate(6px, 6px);
+        }
+        .hamburger.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .hamburger.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(6px, -6px);
+        }
+        
+        .nav-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 999;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.3s;
+        }
+        .nav-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .nav-drawer {
+            position: fixed;
+            top: 0;
+            left: -300px;
+            width: 280px;
+            height: 100vh;
+            background: white;
+            z-index: 1000;
+            box-shadow: 2px 0 15px rgba(0,0,0,0.1);
+            transition: left 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            overflow-y: auto;
+        }
+        .nav-drawer.active {
+            left: 0;
+        }
+        .nav-drawer-header {
+            background: linear-gradient(135deg, #C41E3A 0%, #9B1830 100%);
+            color: white;
+            padding: 25px 20px;
+            font-size: 1.1rem;
+            font-weight: 700;
+        }
+        .nav-drawer a {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 18px 20px;
+            color: #333;
+            text-decoration: none;
+            font-weight: 600;
+            font-size: 0.95rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.2s;
+        }
+        .nav-drawer a:hover {
+            background: rgba(196, 30, 58, 0.08);
+            color: #C41E3A;
+            padding-left: 28px;
+        }
+        .nav-drawer a.active {
+            background: rgba(196, 30, 58, 0.12);
+            color: #C41E3A;
+            border-left: 4px solid #C41E3A;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #C41E3A 0%, #8b1528 100%);
+            color: white;
+            padding: 60px 20px;
+            text-align: center;
+        }
+        
+        .hero h1 {
+            font-size: 2.5rem;
+            margin-bottom: 20px;
+        }
+        
+        .container {
+            max-width: 1400px;
+            margin: 40px auto;
+            padding: 0 20px;
+        }
+        
+        .support-categories {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 25px;
+            margin-bottom: 40px;
+        }
+        
+        .category-card {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .category-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            margin-bottom: 20px;
+        }
+        
+        .icon-blue { background: #dbeafe; }
+        .icon-green { background: #d1fae5; }
+        .icon-yellow { background: #fef3c7; }
+        .icon-purple { background: #ede9fe; }
+        .icon-pink { background: #fdd; }
+        .icon-red { background: #fee2e2; }
+        
+        .category-card h3 {
+            color: #1e293b;
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+        }
+        
+        .category-card p {
+            color: #64748b;
+            line-height: 1.6;
+        }
+        
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 30px;
+        }
+        
+        .service-card {
+            background: white;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+        
+        .service-header {
+            background: linear-gradient(135deg, #C41E3A 0%, #8b1528 100%);
+            color: white;
+            padding: 25px;
+        }
+        
+        .service-header h3 {
+            font-size: 1.5rem;
+            margin-bottom: 5px;
+        }
+        
+        .service-body {
+            padding: 25px;
+        }
+        
+        .service-list {
+            list-style: none;
+            margin-bottom: 20px;
+        }
+        
+        .service-list li {
+            padding: 12px 0;
+            border-bottom: 1px solid #e5e7eb;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .service-list li:last-child {
+            border-bottom: none;
+        }
+        
+        .contact-info {
+            background: #f8f9fa;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 0.9rem;
+        }
+        
+        .contact-info div {
+            margin-bottom: 8px;
+        }
+        
+        .btn-schedule {
+            background: #C41E3A;
+            color: white;
+            padding: 12px 24px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            width: 100%;
+            font-size: 1rem;
+            transition: background 0.3s;
+            margin-top: 15px;
+        }
+        
+        .btn-schedule:hover {
+            background: #8b1528;
+        }
+        
+        .emergency-banner {
+            background: #fee2e2;
+            border-left: 4px solid #dc2626;
+            padding: 20px;
+            border-radius: 8px;
+            margin-bottom: 40px;
+        }
+        
+        .emergency-banner h3 {
+            color: #991b1b;
+            margin-bottom: 10px;
+        }
+        
+        .emergency-contacts {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 15px;
+            margin-top: 15px;
+        }
+        
+        .emergency-contact {
+            background: white;
+            padding: 15px;
+            border-radius: 5px;
+        }
+        
+        .hours-badge {
+            display: inline-block;
+            background: #d1fae5;
+            color: #065f46;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        
+        @media (max-width: 768px) {
+            .support-categories,
+            .services-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .hero h1 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <img src="UL_Lafayette_Academic_Horizontal_1.jpg" alt="UL Lafayette Logo">
+        <span style="color: #C41E3A; font-weight: 700;">Student Success Hub</span>
+    </header>
+
+    <!-- Hamburger Button -->
+    <button class="hamburger" onclick="toggleNav()" aria-label="Toggle navigation">
+        <span></span>
+        <span></span>
+        <span></span>
+    </button>
+
+    <!-- Overlay -->
+    <div class="nav-overlay" onclick="toggleNav()"></div>
+
+    <!-- Slide-out Navigation Drawer -->
+    <nav class="nav-drawer">
+        <div class="nav-drawer-header">
+            <span>Student Success Hub</span>
+        </div>
+        <a href="index.html">🏠 Hub</a>
+        <a href="direct-admission.html">🎓 Direct Admission</a>
+        <a href="guided-enrollment.html">✓ Guided Enrollment</a>
+        <a href="dashboard.html">📊 Dashboard</a>
+        <a href="scholarships.html">💰 Scholarships</a>
+        <a href="support-services.html" class="active">🤝 Support Services</a>
+        <a href="workforce-pathways.html">💼 Workforce Pathways</a>
+    </nav>
+
+    <script>
+        function toggleNav() {
+            document.querySelector('.hamburger').classList.toggle('active');
+            document.querySelector('.nav-drawer').classList.toggle('active');
+            document.querySelector('.nav-overlay').classList.toggle('active');
+            document.body.style.overflow = document.querySelector('.nav-drawer').classList.contains('active') ? 'hidden' : '';
+        }
+    </script>
+
+    <section class="hero">
+        <h1>Student Support Services</h1>
+        <p>We're here to help you succeed. Access comprehensive support services available to all students.</p>
+    </section>
+
+    <div class="container">
+        <div class="emergency-banner">
+            <h3>🚨 24/7 Crisis Support</h3>
+            <p>If you or someone you know is experiencing a crisis, help is available immediately:</p>
+            <div class="emergency-contacts">
+                <div class="emergency-contact">
+                    <strong>Campus Police</strong><br>
+                    📞 (337) 482-6447
+                </div>
+                <div class="emergency-contact">
+                    <strong>National Suicide Prevention</strong><br>
+                    📞 988
+                </div>
+            </div>
+        </div>
+
+        <div class="support-categories">
+            <div class="category-card">
+                <div class="category-icon icon-blue">📚</div>
+                <h3>Academic Support</h3>
+                <p>Tutoring, writing center, study groups, and academic coaching to help you excel in your coursework.</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon icon-green">💚</div>
+                <h3>Wellness & Counseling</h3>
+                <p>Mental health counseling, stress management, and personal wellness resources.</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon icon-yellow">🏥</div>
+                <h3>Health Services</h3>
+                <p>On-campus medical care, immunizations, prescriptions, and health education.</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon icon-purple">♿</div>
+                <h3>Accessibility Services</h3>
+                <p>Accommodations and support for students with disabilities.</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon icon-pink">🍎</div>
+                <h3>Food & Basic Needs</h3>
+                <p>Campus Cupboard food pantry, emergency assistance, and basic needs support.</p>
+            </div>
+            <div class="category-card">
+                <div class="category-icon icon-red">⚖️</div>
+                <h3>Legal & Advocacy</h3>
+                <p>Student legal services, Title IX support, and advocacy resources.</p>
+            </div>
+        </div>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>📚 Academic Success Center</h3>
+                    <p>Free tutoring and academic support</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ One-on-one tutoring (all subjects)</li>
+                        <li>✓ Study skills workshops</li>
+                        <li>✓ Time management coaching</li>
+                        <li>✓ Test preparation sessions</li>
+                        <li>✓ Writing assistance</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div>📍 <strong>Location:</strong> Lee Hall, Room 115</div>
+                        <div>📞 <strong>Phone:</strong> (337) 482-6818</div>
+                        <div>📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="fc8f899f9f998f8fbc909389958f959d929dd2999889">[email&#160;protected]</a></div>
+                    </div>
+                    <span class="hours-badge">Mon-Thurs: 8AM-7PM, Fri: 9AM-12PM</span>
+                    <button class="btn-schedule" onclick="window.open('https://outlook.office365.com/book/AcademicSuccessCenterLeeHall115@louisiana.edu/?skipRedirect=1&ismsaljsauthenabled=true', '_blank')">Schedule Tutoring Session</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>✍️ Writing Center</h3>
+                    <p>Professional writing consultation</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ Essay and paper reviews</li>
+                        <li>✓ Research assistance</li>
+                        <li>✓ Citation help (APA, MLA, Chicago)</li>
+                        <li>✓ Resume and cover letter review</li>
+                        <li>✓ Graduate school applications</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div>📍 <strong>Location:</strong> Edith Garland Dupré Library (Dupre 155A)</div>
+                        <div>📞 <strong>Phone:</strong> (337) 482-5224</div>
+                        <div>📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="3e494c574a575059525f5c7e52514b574d575f505f105b5a4b">[email&#160;protected]</a></div>
+                    </div>
+                    <span class="hours-badge">Mon-Thurs: 7AM-12AM, Fri: 7AM-4:30PM, Sat: 1-5PM, Sun: 2-11PM</span>
+                    <button class="btn-schedule" onclick="window.open('https://outlook.office365.com/book/WritingLab@louisiana.edu/?ismsaljsauthenabled=true', '_blank')">Book Writing Consultation</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>💚 Counseling & Psychological Services</h3>
+                    <p>Confidential mental health support</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ Individual counseling</li>
+                        <li>✓ Group therapy sessions</li>
+                        <li>✓ Anxiety and depression support</li>
+                        <li>✓ Crisis intervention</li>
+                        <li>✓ Workshops on stress management</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div>📍 <strong>Location:</strong> Saucier Wellness Center</div>
+                        <div>📞 <strong>Phone:</strong> (337) 482-6480</div>
+                        <div>📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="b9dad6ccd7cadcd5d0d7def9d5d6ccd0cad0d8d7d897dcddcc">[email&#160;protected]</a></div>
+                    </div>
+                    <span class="hours-badge">Mon-Thurs: 7:30AM-4:45PM, Fri: 7:30AM-12:15PM</span>
+                    <button class="btn-schedule" onclick="window.open('https://outlook.office365.com/book/AcademicSuccessCenterLeeHall115@louisiana.edu/?skipRedirect=1&ismsaljsauthenabled=true', '_blank')">Request Counseling Appointment</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>🏥 Student Health Services</h3>
+                    <p>On-campus medical care</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ Primary care appointments</li>
+                        <li>✓ Vaccinations and immunizations</li>
+                        <li>✓ Prescriptions and medications</li>
+                        <li>✓ Lab tests and diagnostics</li>
+                        <li>✓ Health education programs</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div>📍 <strong>Location:</strong> Saucier Wellness Center</div>
+                        <div>📞 <strong>Phone:</strong> (337) 482-1328</div>
+                        <div>📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="c2b1aab182aeadb7abb1aba3aca3eca7a6b7">[email&#160;protected]</a></div>
+                    </div>
+                    <span class="hours-badge">Mon-Thurs: 7:30AM-4:45PM, Fri: 7:30AM-12:15PM</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>♿ Office of Disability Services</h3>
+                    <p>Academic accommodations and support</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ Testing accommodations</li>
+                        <li>✓ Note-taking assistance</li>
+                        <li>✓ Assistive technology</li>
+                        <li>✓ Alternative format materials</li>
+                        <li>✓ Advocacy and support</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div>📍 <strong>Location:</strong> Agnes Edwards Hall, Room 126</div>
+                        <div>📞 <strong>Phone:</strong> (337) 482-5252</div>
+                        <div>📧 <strong>Email:</strong> <a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="036c6770436f6c766a706a626d622d666776">[email&#160;protected]</a></div>
+                    </div>
+                    <span class="hours-badge">Mon-Fri: 8AM-5PM</span>
+                    <button class="btn-schedule" onclick="window.open('https://louisiana.edu/disability/resources/registering-ods', '_blank')">Register for Accommodations</button>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>🍎 Campus Cupboard</h3>
+                    <p>Emergency food assistance</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ Free groceries and meals</li>
+                        <li>✓ Personal care items</li>
+                        <li>✓ No income verification required</li>
+                        <li>✓ Confidential service</li>
+                        <li>✓ Meal swipe donations accepted</li>
+                    </ul>
+                    <div class="contact-info">
+                        <div>📍 <strong>Location:</strong> 210 E St. Mary Blvd.</div>
+                        <div>📞 <strong>Phone:</strong> (337) 482-1442</div>
+                    </div>
+                    <span class="hours-badge">Mon-Thurs: 9AM-1PM *Hours change every semester</span>
+                </div>
+            </div>
+
+            <div class="service-card">
+                <div class="service-header">
+                    <h3>💼 Career Services</h3>
+                    <p>Career planning and job search support</p>
+                </div>
+                <div class="service-body">
+                    <ul class="service-list">
+                        <li>✓ Career counseling and advising</li>
+                        <li>✓ Resume and cover letter help</li>
+                        <li>✓ Mock interviews</li>
+                        <l
